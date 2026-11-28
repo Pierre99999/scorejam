@@ -233,6 +233,14 @@ const CONTENT: Record<
       headers: [string, string]
       rows: [string, string][]
     }
+    program: {
+      eyebrow: string
+      title: string
+      lead: string
+      frequency: string
+      hours: string
+      parts: { label: string; slots: { time: string; title: string; detail: string }[] }[]
+    }
     testimonialsTitle: string
     testimonialsShowAll: string
     testimonialsShowLess: string
@@ -306,6 +314,34 @@ const CONTENT: Record<
         ["Savoir renoncer", "Concentrer les commerciaux sur les bonnes opportunités"],
       ],
     },
+    program: {
+      eyebrow: "Le programme",
+      title: "Pourquoi les meilleurs vendeurs ne vendent pas",
+      lead: "Une journée pour transformer les conversations commerciales en décisions d'achat.",
+      frequency: "Le séminaire a lieu une fois par mois, avec le même programme à chaque session.",
+      hours: "9h – 17h",
+      parts: [
+        {
+          label: "Matin",
+          slots: [
+            { time: "09h00", title: "Ouverture", detail: "Vendre, ce n'est pas convaincre" },
+            { time: "09h20", title: "La méthode", detail: "Les quatre données de la vente" },
+            { time: "10h20", title: "Savoir comment on vend", detail: "Le Sales Playbook" },
+            { time: "11h30", title: "Le prospect", detail: "Est-il fait pour nous ?" },
+            { time: "12h10", title: "Les conversations", detail: "Quoi documenter, et dans quel ordre" },
+          ],
+        },
+        {
+          label: "Après-midi",
+          slots: [
+            { time: "14h00", title: "Porte 1", detail: "Est-ce que je reste ?" },
+            { time: "15h00", title: "Porte 2", detail: "Est-ce que je peux vendre ?" },
+            { time: "16h00", title: "Porte 3 et momentum", detail: "Impact, adoption, décision" },
+            { time: "16h30", title: "La preuve et clôture", detail: "Ce qui est vraiment établi" },
+          ],
+        },
+      ],
+    },
     testimonialsTitle: "Ils y étaient.",
     testimonialsShowAll: "Voir tous les témoignages",
     testimonialsShowLess: "Réduire",
@@ -377,6 +413,34 @@ const CONTENT: Record<
         ["Qualify radically", "Stop wasting time on the wrong prospects"],
         ["Build impact", "Reduce pressure on discounts"],
         ["Know when to walk away", "Focus salespeople on the right opportunities"],
+      ],
+    },
+    program: {
+      eyebrow: "The programme",
+      title: "Why the best salespeople don't sell",
+      lead: "One day to turn sales conversations into buying decisions.",
+      frequency: "The seminar runs once a month, with the same programme at every session.",
+      hours: "9am – 5pm",
+      parts: [
+        {
+          label: "Morning",
+          slots: [
+            { time: "9:00", title: "Opening", detail: "Selling isn't convincing" },
+            { time: "9:20", title: "The method", detail: "The four data points of a sale" },
+            { time: "10:20", title: "Knowing how you sell", detail: "The Sales Playbook" },
+            { time: "11:30", title: "The prospect", detail: "Are they right for us?" },
+            { time: "12:10", title: "Conversations", detail: "What to document, and in what order" },
+          ],
+        },
+        {
+          label: "Afternoon",
+          slots: [
+            { time: "14:00", title: "Door 1", detail: "Do I stay?" },
+            { time: "15:00", title: "Door 2", detail: "Can I sell?" },
+            { time: "16:00", title: "Door 3 and momentum", detail: "Impact, adoption, decision" },
+            { time: "16:30", title: "Proof and wrap-up", detail: "What's actually established" },
+          ],
+        },
       ],
     },
     testimonialsTitle: "They were there.",
@@ -585,6 +649,49 @@ export function SeminarPage() {
               ))}
             </tbody>
           </table>
+        </div>
+      </section>
+
+      {/* ---------- Programme of the day ---------- */}
+      <section aria-labelledby="seminar-program" className="border-b border-line px-6 py-20 md:px-10 md:py-24">
+        <div className="mx-auto max-w-[900px]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">
+            {t.program.eyebrow} <span aria-hidden="true">·</span> {t.program.hours}
+          </p>
+          <h2
+            id="seminar-program"
+            className="mt-4 text-balance font-serif text-3xl font-normal leading-tight text-navy md:text-4xl"
+          >
+            {t.program.title}
+          </h2>
+          <p className="mt-5 max-w-[720px] text-pretty text-lg leading-relaxed text-muted md:text-xl">
+            {t.program.lead}
+          </p>
+          <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-10">
+            {t.program.parts.map((part) => (
+              <div key={part.label}>
+                <h3 className="border-b-2 border-navy pb-3 text-xs font-semibold uppercase tracking-[0.16em] text-navy md:text-sm">
+                  {part.label}
+                </h3>
+                <ol className="flex flex-col">
+                  {part.slots.map((slot) => (
+                    <li key={slot.time} className="flex items-baseline gap-5 border-b border-line py-4">
+                      <time className="w-12 shrink-0 font-mono text-sm font-semibold text-orange">{slot.time}</time>
+                      <div className="flex flex-col gap-1">
+                        <span className="text-pretty font-serif text-lg leading-snug text-navy md:text-xl">
+                          {slot.title}
+                        </span>
+                        <span className="text-pretty text-base leading-relaxed text-muted">{slot.detail}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ))}
+          </div>
+          <p className="mt-12 text-pretty border-l-2 border-orange pl-4 text-lg font-semibold leading-relaxed text-navy md:text-xl">
+            {t.program.frequency}
+          </p>
         </div>
       </section>
 
