@@ -6,9 +6,14 @@ import { useLanguage } from "@/lib/language-context"
 import { SiteHeader } from "@/components/site-header"
 import { SiteFooter } from "@/components/site-footer"
 import { ArrowRight, ChevronDown } from "lucide-react"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 
 /** Where a seat is reserved — Stripe payment link for the masterclass. */
 const BOOKING_URL = "https://buy.stripe.com/6oU4gzcBkczT8xSgmc0co01"
+
+/** Stripe stores client_reference_id on the payment, so each booking shows which session it is for. */
+const bookingUrlFor = (sessionId: string) =>
+  `${BOOKING_URL}?client_reference_id=seminar-${sessionId}`
 
 type Lang = "fr" | "en"
 
@@ -260,7 +265,7 @@ const CONTENT: Record<
       "Votre travail n'est pas de convaincre quelqu'un d'acheter. C'est de comprendre ce qui le fait décider.",
       "Une journée pour repenser tout ce que vous pensiez savoir sur la vente.",
     ],
-    meta: ["2 décembre", "Paris", "8 heures", "249 €"],
+    meta: ["2 décembre ou 18 janvier", "Paris", "8 heures", "249 €"],
   problemTitle: "Vous ne perdez pas vos ventes au moment où vos prospects disent non.",
   problemLead: [
   "Vous les perdez bien avant. Lorsque vous prenez leurs déclarations pour des décisions, leurs intérêts pour des intentions et vos hypothèses pour des faits.",
@@ -347,8 +352,13 @@ const CONTENT: Record<
     testimonialsShowLess: "Réduire",
     closingTitle: "Et si vous arrêtiez enfin de courir après vos prospects ?",
     closingLead: "Une journée pour changer définitivement votre manière d'aborder la vente.",
-    closing: "Une journée avec Pierre Gaubil. Le 2 décembre, à Paris. 249 €.",
+    closing: "Une journée avec Pierre Gaubil. Le 2 décembre ou le 18 janvier, à Paris. 249 €.",
     cta: "Je réserve ma place",
+    chooseDate: "Choisissez votre date",
+    sessions: [
+      { id: "2026-12-02", label: "Mercredi 2 décembre", detail: "Paris · 9h – 17h" },
+      { id: "2027-01-18", label: "Lundi 18 janvier", detail: "Paris · 9h – 17h" },
+    ],
     newTab: "ouvre un nouvel onglet",
     guaranteeTitle: "Satisfait ou remboursé",
     guarantee:
@@ -361,7 +371,7 @@ const CONTENT: Record<
       "Your job isn't to convince someone to buy. It's to understand what makes them decide.",
       "One day to rethink everything you thought you knew about selling.",
     ],
-    meta: ["December 2", "Paris", "8 hours", "€249"],
+    meta: ["December 2 or January 18", "Paris", "8 hours", "€249"],
   problemTitle: "You don't lose your deals when your prospects say no.",
   problemLead: [
   "You lose them long before. When you take their statements for decisions, their interest for intent, and your assumptions for facts.",
@@ -448,8 +458,13 @@ const CONTENT: Record<
     testimonialsShowLess: "Show less",
     closingTitle: "What if you finally stopped chasing your prospects?",
     closingLead: "One day to permanently change the way you approach selling.",
-    closing: "A day with Pierre Gaubil. December 2, in Paris. €249.",
+    closing: "A day with Pierre Gaubil. December 2 or January 18, in Paris. €249.",
     cta: "Book my place",
+    chooseDate: "Choose your date",
+    sessions: [
+      { id: "2026-12-02", label: "Wednesday, December 2", detail: "Paris · 9am – 5pm" },
+      { id: "2027-01-18", label: "Monday, January 18", detail: "Paris · 9am – 5pm" },
+    ],
     newTab: "opens a new tab",
     guaranteeTitle: "Satisfied or refunded",
     guarantee:
@@ -462,16 +477,48 @@ export function SeminarPage() {
   const t = CONTENT[language]
 
   const ReserveButton = ({ className = "" }: { className?: string }) => (
-    <a
-      href={BOOKING_URL}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 text-base font-semibold text-white transition-transform hover:-translate-y-0.5 ${className}`}
-    >
-      {t.cta}
-      <ArrowRight className="h-4 w-4" aria-hidden="true" />
-      <span className="sr-only">({t.newTab})</span>
-    </a>
+    <Popover>
+      <PopoverTrigger asChild>
+        <button
+          type="button"
+          className={`inline-flex items-center gap-2 rounded-full bg-navy px-7 py-3.5 text-base font-semibold text-white transition-transform hover:-translate-y-0.5 data-[state=open]:translate-y-0 ${className}`}
+        >
+          {t.cta}
+          <ChevronDown className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent
+        align="start"
+        sideOffset={10}
+        className="w-80 rounded-2xl border-line bg-paper p-2 text-navy shadow-lg"
+      >
+        <p className="px-3 pb-2 pt-2 text-xs font-semibold uppercase tracking-[0.16em] text-navy/60">
+          {t.chooseDate}
+        </p>
+        <ul className="flex flex-col">
+          {t.sessions.map((session) => (
+            <li key={session.id}>
+              <a
+                href={bookingUrlFor(session.id)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-4 rounded-xl px-3 py-3 transition-colors hover:bg-navy/5 focus-visible:bg-navy/5 focus-visible:outline-none"
+              >
+                <span className="flex flex-col">
+                  <span className="font-serif text-lg leading-snug">{session.label}</span>
+                  <span className="text-sm text-navy/70">{session.detail}</span>
+                </span>
+                <ArrowRight
+                  className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+                <span className="sr-only">({t.newTab})</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </PopoverContent>
+    </Popover>
   )
 
   return (
