@@ -786,9 +786,9 @@ export function SeminarPage() {
       {/* ---------- Programme of the day ---------- */}
       <section
         aria-labelledby="seminar-program"
-        className="border-b border-line bg-orange px-6 py-20 text-navy-deep md:px-10 md:py-28"
+        className="border-b border-line px-6 py-20 md:px-10 md:py-28"
       >
-        <div className="mx-auto max-w-[900px]">
+        <div className="mx-auto max-w-[1040px] rounded-3xl bg-orange px-6 py-12 text-navy-deep shadow-[0_24px_60px_-30px_rgba(20,30,70,0.45)] md:px-16 md:py-16">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-deep/75">
             {t.program.eyebrow} <span aria-hidden="true">·</span> {t.program.hours}
           </p>
