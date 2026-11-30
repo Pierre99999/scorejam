@@ -14,10 +14,23 @@ const config: Config = {
     },
     extend: {
       fontFamily: {
-        // Single typeface: `serif` is an alias so existing `font-serif`
-        // heading classes keep working without touching every component.
-        'sans': ['Fira Sans', '-apple-system', 'sans-serif'],
-        'serif': ['Fira Sans', '-apple-system', 'sans-serif'],
+        // `serif` is the display alias so existing `font-serif` headings use Manrope.
+        'sans': ['Inter', '-apple-system', 'sans-serif'],
+        'serif': ['Manrope', 'Inter', '-apple-system', 'sans-serif'],
+      },
+      // Tighter display scale and lighter weights for a finer, quieter look site-wide.
+      fontSize: {
+        '3xl': ['1.75rem', { lineHeight: '1.2' }],
+        '4xl': ['2rem', { lineHeight: '1.15' }],
+        '5xl': ['2.5rem', { lineHeight: '1.1' }],
+        '6xl': ['3rem', { lineHeight: '1.08' }],
+        '7xl': ['3.5rem', { lineHeight: '1.05' }],
+        '8xl': ['4.25rem', { lineHeight: '1' }],
+        '9xl': ['5rem', { lineHeight: '1' }],
+      },
+      fontWeight: {
+        semibold: '500',
+        bold: '600',
       },
       colors: {
         navy: {

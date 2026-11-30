@@ -10,10 +10,10 @@
 
 @layer base {
   :root {
-    /* Fira Sans is the single typeface for the site. `--font-serif` is kept as an
-       alias so the existing `font-serif` heading classes resolve to it too. */
-    --font-sans: 'Fira Sans', -apple-system, sans-serif;
-    --font-serif: 'Fira Sans', -apple-system, sans-serif;
+    /* Inter for reading, Manrope for display. `--font-serif` is the display
+       alias so the existing `font-serif` heading classes pick up Manrope. */
+    --font-sans: 'Inter', -apple-system, sans-serif;
+    --font-serif: 'Manrope', 'Inter', -apple-system, sans-serif;
     --navy: #1A2B5C;
     --navy-deep: #11183a;
     --orange: #F4A027;
@@ -108,10 +108,9 @@
     -webkit-font-smoothing: antialiased;
   }
   h1, h2, h3 {
-    font-family: 'Fira Sans', -apple-system, sans-serif;
-    /* A sans needs a little more weight than a serif to hold a display size */
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
+    font-family: 'Manrope', 'Inter', -apple-system, sans-serif;
+    font-weight: 300;
+    line-height: 1.12;
+    letter-spacing: -0.035em;
   }
 }
