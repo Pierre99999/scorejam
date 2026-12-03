@@ -205,7 +205,7 @@ export const methods: Record<MethodKey, Method> = {
         fr: "Transformer les conversations commerciales en décisions d'achat",
       },
       price: { en: "€299", fr: "299 €" },
-      href: "/sales-unlocked/seminar",
+      href: "/sales-unlocked/masterclass",
     },
     guided: {
       moduleCount: 5,

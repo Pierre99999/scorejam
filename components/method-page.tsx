@@ -98,7 +98,7 @@ export function MethodPage({ method }: { method: MethodKey }) {
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link
-                    href="/sales-unlocked/seminar"
+                    href="/sales-unlocked/masterclass"
                     className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 font-semibold transition-colors ${th.onSurfaceBorder} ${th.onSurface} ${th.onSurfaceHover}`}
                   >
                     Masterclass

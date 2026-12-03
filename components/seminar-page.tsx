@@ -187,7 +187,7 @@ function SeminarTestimonials({
               <figure className="flex flex-col gap-6 border-t-2 border-orange pt-8">
                 <blockquote
                   className={`flex flex-col gap-4 text-pretty font-serif text-navy ${
-                    isLong ? "text-lg leading-relaxed md:text-xl" : "text-xl leading-snug md:text-2xl"
+                    isLong ? "text-base leading-relaxed md:text-lg" : "text-lg leading-relaxed md:text-xl"
                   }`}
                 >
                   {paragraphs.map((paragraph, i) => (

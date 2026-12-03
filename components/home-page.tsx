@@ -96,7 +96,7 @@ export function HomePage() {
   return (
     <div className="min-h-screen bg-paper">
       <Link
-        href="/sales-unlocked/seminar"
+        href="/sales-unlocked/masterclass"
         className="group flex items-center justify-center gap-2 bg-orange px-6 py-2.5 text-center text-sm font-semibold text-navy-deep transition-colors hover:bg-orange/90"
       >
         <span className="text-pretty">
