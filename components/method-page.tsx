@@ -19,7 +19,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { ArrowRight, BookOpen, Users, MapPin, Check, ExternalLink, Plus, Monitor } from "lucide-react"
+import { ArrowRight, BookOpen, Users, MapPin, Check, ExternalLink, Plus, Monitor, Presentation } from "lucide-react"
+
+const ROW =
+  "flex flex-col gap-6 rounded-2xl p-7 lg:flex-row lg:items-start lg:gap-10"
+const LABEL = "lg:w-60 lg:flex-none"
+const ACTIONS = "flex flex-col lg:w-64 lg:flex-none"
 
 export function MethodPage({ method }: { method: MethodKey }) {
   const { language } = useLanguage()
@@ -93,10 +98,10 @@ export function MethodPage({ method }: { method: MethodKey }) {
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                   <Link
-                    href="/sales-unlocked/seminar"
+                    href="/sales-unlocked/masterclass"
                     className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 font-semibold transition-colors ${th.onSurfaceBorder} ${th.onSurface} ${th.onSurfaceHover}`}
                   >
-                    {language === "fr" ? "Séminaire" : "Seminar"}
+                    Masterclass
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </>
@@ -277,9 +282,11 @@ export function MethodPage({ method }: { method: MethodKey }) {
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{t.formatsSubtitle}</p>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {/* Each format is a full-width row: label | content | price + action */}
+          <div className="mt-12 flex flex-col gap-5">
             {/* --- Book --- */}
-            <article className="flex h-full flex-col rounded-2xl border border-line bg-white p-7">
+            <article className={`${ROW} border border-line bg-white`}>
+              <div className="flex gap-6 lg:w-60 lg:flex-none lg:flex-col">
               <header>
                 <div className={`flex items-center gap-2 ${th.accentText}`}>
                   <BookOpen className="h-5 w-5" aria-hidden="true" />
@@ -289,13 +296,13 @@ export function MethodPage({ method }: { method: MethodKey }) {
               </header>
 
               {cover ? (
-                <div className="relative mt-6">
+                <div className="relative w-24 flex-none sm:w-28 lg:w-32">
                   <Image
                     src={cover}
                     alt={t.bookTitle}
                     width={420}
                     height={630}
-                    className="h-auto w-full rounded-xl shadow-lg ring-1 ring-black/10"
+                    className="h-auto w-full rounded-lg shadow-lg ring-1 ring-black/10"
                   />
                   {!bookAvailable && (
                     <span className={`absolute -top-2.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider shadow-md ${th.accentBg} ${th.onAccent}`}>
@@ -312,18 +319,20 @@ export function MethodPage({ method }: { method: MethodKey }) {
                   )}
                 </div>
               ) : (
-                <div className="mt-6 flex items-center justify-center rounded-xl border border-dashed border-line bg-paper-2 px-6 py-12">
+                <div className="flex items-center justify-center rounded-xl border border-dashed border-line bg-paper-2 px-6 py-8">
                   <span className="rounded-full bg-navy px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">
                     {all.common.comingSoon}
                   </span>
                 </div>
               )}
+              </div>
 
-              <div className="mt-6 flex flex-1 flex-col">
+              <div className="min-w-0 flex-1">
                 <h4 className="font-semibold text-navy">{t.bookTitle}</h4>
-                <p className="mt-2 leading-relaxed text-muted">{t.bookDesc}</p>
+                <p className="mt-2 max-w-2xl leading-relaxed text-muted">{t.bookDesc}</p>
+              </div>
 
-                <div className="mt-auto pt-6">
+                <div className={ACTIONS}>
                   {bookAvailable && bookBuy ? (
                     <>
                       {bookPrice && (
@@ -346,50 +355,88 @@ export function MethodPage({ method }: { method: MethodKey }) {
                     </p>
                   )}
                 </div>
+            </article>
+
+            {/* --- Masterclass --- */}
+            <article className={`${ROW} border border-line bg-white`}>
+              <header className={LABEL}>
+                <div className={`flex items-center gap-2 ${th.accentText}`}>
+                  <Presentation className="h-5 w-5" aria-hidden="true" />
+                  <span className="text-xs font-semibold uppercase tracking-wider">{fm.masterclass.step}</span>
+                </div>
+                <h3 className="mt-4 font-serif text-2xl text-navy">{fm.masterclass.label}</h3>
+              </header>
+
+              <div className="min-w-0 flex-1">
+                <p className="text-pretty font-serif text-xl leading-snug text-navy">
+                  &laquo;&nbsp;{cfg.masterclass.title[language]}&nbsp;&raquo;
+                </p>
+                <p className="mt-3 max-w-2xl leading-relaxed text-muted">{fm.masterclass.desc}</p>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">
+                  {fm.masterclass.meta}
+                </p>
+              </div>
+
+              <div className={ACTIONS}>
+                <p className="mb-3 font-serif text-2xl text-navy">{cfg.masterclass.price[language]}</p>
+                {cfg.masterclass.href ? (
+                  <Link
+                    href={cfg.masterclass.href}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy px-5 py-3 font-semibold text-white transition-colors hover:bg-navy-deep"
+                  >
+                    {fm.masterclass.cta}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <p className="rounded-xl border border-line bg-paper-2 px-4 py-3 text-sm text-muted">
+                    {fm.masterclass.comingSoonNote}
+                  </p>
+                )}
               </div>
             </article>
 
             {/* --- Guided program (highlighted) --- */}
-            <article className={`flex h-full flex-col rounded-2xl border-2 bg-white p-7 shadow-lg ${th.accentBorder}`}>
-              <header>
+            <article className={`${ROW} border-2 bg-white shadow-lg ${th.accentBorder}`}>
+              <header className={LABEL}>
                 <div className={`flex items-center gap-2 ${th.accentText}`}>
                   <Users className="h-5 w-5" aria-hidden="true" />
                   <span className="text-xs font-semibold uppercase tracking-wider">{fm.progression[1]}</span>
                 </div>
                 <h3 className="mt-4 font-serif text-2xl text-navy">{fm.guided.label}</h3>
+                <div className="mt-5 flex gap-3">
+                  <div className="flex-1 rounded-xl bg-paper-2 px-3 py-3 text-center">
+                    <div className="font-serif text-2xl text-navy">{cfg.guided.moduleCount}</div>
+                    <div className="text-xs text-muted">{fm.guided.modulesLabel}</div>
+                  </div>
+                  <div className="flex-1 rounded-xl bg-paper-2 px-3 py-3 text-center">
+                    <div className="font-serif text-2xl text-navy">{cfg.guided.coachingHours}h</div>
+                    <div className="text-xs leading-tight text-muted">{fm.guided.coachingLabel}</div>
+                  </div>
+                </div>
               </header>
 
-              <div className="mt-6 flex gap-3">
-                <div className="flex-1 rounded-xl bg-paper-2 px-4 py-3 text-center">
-                  <div className="font-serif text-2xl text-navy">{cfg.guided.moduleCount}</div>
-                  <div className="text-xs text-muted">{fm.guided.modulesLabel}</div>
-                </div>
-                <div className="flex-1 rounded-xl bg-paper-2 px-4 py-3 text-center">
-                  <div className="font-serif text-2xl text-navy">{cfg.guided.coachingHours}h</div>
-                  <div className="text-xs leading-tight text-muted">{fm.guided.coachingLabel}</div>
+              <div className="min-w-0 flex-1">
+                <p className="max-w-2xl leading-relaxed text-muted">{t.guidedDesc}</p>
+
+                {/* Apply cycle */}
+                <div className="mt-6">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-muted">
+                    {fm.guided.cycleTitle}
+                  </h4>
+                  <ol className="mt-3 flex flex-col gap-2 md:flex-row md:flex-wrap md:gap-x-6">
+                    {t.cycle.map((step, i) => (
+                      <li key={step} className="flex items-start gap-2.5 text-sm text-navy">
+                        <span className={`mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full text-[11px] font-bold ${th.accentBg} ${th.onAccent}`}>
+                          {i + 1}
+                        </span>
+                        {step}
+                      </li>
+                    ))}
+                  </ol>
                 </div>
               </div>
 
-              <p className="mt-5 leading-relaxed text-muted">{t.guidedDesc}</p>
-
-              {/* Apply cycle */}
-              <div className="mt-6">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-muted">
-                  {fm.guided.cycleTitle}
-                </h4>
-                <ol className="mt-3 flex flex-col gap-2">
-                  {t.cycle.map((step, i) => (
-                    <li key={step} className="flex items-start gap-2.5 text-sm text-navy">
-                      <span className={`mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full text-[11px] font-bold ${th.accentBg} ${th.onAccent}`}>
-                        {i + 1}
-                      </span>
-                      {step}
-                    </li>
-                  ))}
-                </ol>
-              </div>
-
-              <div className="mt-auto pt-6">
+              <div className={ACTIONS}>
                 {guidedPrice && <p className="mb-3 font-serif text-2xl text-navy">{guidedPrice}</p>}
                 {guidedSignup ? (
                   <a
@@ -504,8 +551,8 @@ export function MethodPage({ method }: { method: MethodKey }) {
             {/* --- On-site workshop --- */}
             {/* Kept navy on both pages: it is the "deep end" of the ladder, and
                 navy + orange type reads well against either hero colour. */}
-            <article className="flex h-full flex-col rounded-2xl border border-line bg-navy p-7 text-white">
-              <header>
+            <article className={`${ROW} border border-line bg-navy text-white`}>
+              <header className={LABEL}>
                 <div className="flex items-center gap-2 text-orange">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
                   <span className="text-xs font-semibold uppercase tracking-wider">{fm.progression[2]}</span>
@@ -513,23 +560,25 @@ export function MethodPage({ method }: { method: MethodKey }) {
                 <h3 className="mt-4 font-serif text-2xl text-white">{t.onsiteLabel}</h3>
               </header>
 
-              <p className="mt-6 leading-relaxed text-white/75">{t.onsiteDesc}</p>
+              <div className="min-w-0 flex-1">
+                <p className="max-w-2xl leading-relaxed text-white/75">{t.onsiteDesc}</p>
 
-              <div className="mt-6">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-white/50">
-                  {os.includesTitle}
-                </h4>
-                <ul className="mt-3 flex flex-col gap-2">
-                  {("onsiteIncludes" in t ? t.onsiteIncludes : os.includes).map((inc) => (
-                    <li key={inc} className="flex items-start gap-2.5 text-sm text-white/85">
-                      <Check className="mt-0.5 h-4 w-4 flex-none text-orange" aria-hidden="true" />
-                      {inc}
-                    </li>
-                  ))}
-                </ul>
+                <div className="mt-6">
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-white/50">
+                    {os.includesTitle}
+                  </h4>
+                  <ul className="mt-3 grid gap-2 md:grid-cols-2">
+                    {("onsiteIncludes" in t ? t.onsiteIncludes : os.includes).map((inc) => (
+                      <li key={inc} className="flex items-start gap-2.5 text-sm text-white/85">
+                        <Check className="mt-0.5 h-4 w-4 flex-none text-orange" aria-hidden="true" />
+                        {inc}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
-              <div className="mt-auto pt-6">
+              <div className={ACTIONS}>
                 <p className="font-serif text-2xl text-white">{cfg.onsite.price[language]}</p>
                 <p className="mb-3 text-xs text-white/55">{cfg.onsite.priceNote[language]}</p>
                 <a
@@ -641,8 +690,8 @@ export function MethodPage({ method }: { method: MethodKey }) {
             </article>
 
             {/* --- Software: Compass34 for Startup, Switch for Sales --- */}
-            <article className="flex h-full flex-col rounded-2xl border border-line bg-white p-7">
-              <header>
+            <article className={`${ROW} border border-line bg-white`}>
+              <header className={LABEL}>
                 <div className={`flex items-center gap-2 ${th.accentText}`}>
                   <Monitor className="h-5 w-5" aria-hidden="true" />
                   <span className="text-xs font-semibold uppercase tracking-wider">{fm.progression[3]}</span>
@@ -652,12 +701,14 @@ export function MethodPage({ method }: { method: MethodKey }) {
 
               {method === "startup" ? (
                 <>
-                  <h4 className="mt-6 font-semibold text-navy">{fm.software.startup.name}</h4>
-                  <p className="mt-2 leading-relaxed text-muted">{fm.software.startup.body}</p>
-                  <p className="mt-4 rounded-xl border border-line bg-paper-2 px-4 py-3 text-sm leading-relaxed text-navy">
-                    {fm.software.startup.status}
-                  </p>
-                  <div className="mt-auto pt-6">
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-semibold text-navy">{fm.software.startup.name}</h4>
+                    <p className="mt-2 max-w-2xl leading-relaxed text-muted">{fm.software.startup.body}</p>
+                    <p className="mt-4 inline-block rounded-xl border border-line bg-paper-2 px-4 py-3 text-sm leading-relaxed text-navy">
+                      {fm.software.startup.status}
+                    </p>
+                  </div>
+                  <div className={ACTIONS}>
                     <a
                       href={links.freeDiagnostic[language]}
                       target="_blank"
@@ -672,9 +723,11 @@ export function MethodPage({ method }: { method: MethodKey }) {
                 </>
               ) : (
                 <>
-                  <h4 className="mt-6 font-semibold text-navy">{fm.software.sales.name}</h4>
-                  <p className="mt-2 leading-relaxed text-muted">{fm.software.sales.body}</p>
-                  <div className="mt-auto pt-6">
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-semibold text-navy">{fm.software.sales.name}</h4>
+                    <p className="mt-2 max-w-2xl leading-relaxed text-muted">{fm.software.sales.body}</p>
+                  </div>
+                  <div className={ACTIONS}>
                     <p className="font-serif text-2xl text-navy">{fm.software.sales.price}</p>
                     <p className="mb-3 text-xs text-muted">
                       {fm.software.sales.unit} · {fm.software.sales.trial}

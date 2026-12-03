@@ -26,7 +26,7 @@ export const translations = {
     },
 
     footer: {
-      tagline: "Method publisher. Two methods, four formats.",
+      tagline: "Method publisher. Two methods, five formats.",
       switchSoftware: "Switch software",
       compassDiagnostic: "Compass34 diagnostic",
       talkToAuthor: "Talk to the author, 15 min",
@@ -215,8 +215,8 @@ export const translations = {
     /** Shared vocabulary for the three formats. */
     formats: {
       eyebrow: "The formats",
-      title: "Four formats, one method.",
-      subtitle: "Same method, four ways to use it. Start where you are.",
+      title: "Five formats, one method.",
+      subtitle: "Same method, five ways to use it. Start where you are.",
       progression: ["Read", "Work through", "Live as a team", "Apply"],
       book: {
         label: "The Book",
@@ -225,6 +225,14 @@ export const translations = {
         ctaEn: "Buy in English",
         ctaFr: "Acheter en français",
         comingSoonNote: "The book is being written. It is not available yet.",
+      },
+      masterclass: {
+        label: "The Masterclass",
+        step: "Learn in a day",
+        desc: "One day in a small group to apply the method to your own case, with the author.",
+        meta: "One day · Paris · once a month",
+        cta: "See dates and register",
+        comingSoonNote: "Registration opens soon.",
       },
       guided: {
         label: "The Video Program",
@@ -267,7 +275,7 @@ export const translations = {
         title: "The best companies are built.",
         titleHighlight: "The best deals are too.",
         subtitle:
-          "Two methods, published as a book, a video program, an on-site day and software. One to build a coherent company, one to turn conversations into decisions.",
+          "Two methods, published as a book, a one-day masterclass, a video program, an on-site day and software. One to build a coherent company, one to turn conversations into decisions.",
         signature: "Two methods. Three ways to live them.",
         ctaStartup: "Discover Startup Unlocked",
         ctaSales: "Discover Sales Unlocked",
@@ -294,15 +302,16 @@ export const translations = {
         },
       },
       catalog: {
-        title: "Two methods, four formats.",
-        intro: "Each method can be read, worked through, lived as a team and applied every day.",
+        title: "Two methods, five formats.",
+        intro: "Each method can be read, learned in a day, worked through, lived as a team and applied every day.",
         methodHeader: "Method",
-        columns: ["The book", "The video program", "The on-site day", "The software"],
+        columns: ["The book", "One-day masterclass", "The video program", "The on-site day", "The software"],
         startup: {
           name: "Startup Unlocked",
           tag: "strategy",
           cells: [
             "€26",
+            "How to diagnose your company: €299 (coming soon)",
             "€1,450, 10 modules and 4 h with the author",
             "€1,900 excl. tax, excl. travel",
             "Compass34: online diagnostic available, full version coming",
@@ -313,7 +322,8 @@ export const translations = {
           tag: "sales",
           cells: [
             "€26",
-            "€725, 5 modules and 2 h with the author (in French)",
+"Turn sales conversations into buying decisions: €299",
+      "€725, 5 modules and 2 h",
             "€1,900 excl. tax, excl. travel",
             "Switch: €49.99 per user per month, free trial",
           ],
@@ -376,7 +386,7 @@ export const translations = {
           rows: [
             { label: "Domain", value: "Company strategy" },
             { label: "For whom", value: "Founders and leadership teams of startups before Series B" },
-            { label: "Formats", value: "Book, video program, on-site day, Compass34 software" },
+            { label: "Formats", value: "Book, masterclass, video program, on-site day, Compass34 software" },
             { label: "Languages", value: "English and French" },
           ],
           note: "",
@@ -396,8 +406,8 @@ export const translations = {
         methodEyebrow: "The system",
         // Each method page names its own practice: Startup says "system", Sales says "discipline".
         formatsEyebrow: "The formats",
-        formatsTitle: "Four formats, one method.",
-        formatsSubtitle: "Same method, four ways to use it. Start where you are.",
+        formatsTitle: "Five formats, one method.",
+        formatsSubtitle: "Same method, five ways to use it. Start where you are.",
         closeBody:
           "Fifteen minutes is usually enough to know — or to find out that neither one is what you need. I will tell you either way.",
         cycle: ["Watch the module", "Apply it to your company", "Get challenged by the author"],
@@ -439,7 +449,7 @@ export const translations = {
           rows: [
             { label: "Domain", value: "Complex B2B sales" },
             { label: "For whom", value: "Founders who sell, sales leaders and reps, from startup to enterprise" },
-            { label: "Formats", value: "Book, video program, on-site day, Switch software" },
+            { label: "Formats", value: "Book, masterclass, video program, on-site day, Switch software" },
             { label: "Languages", value: "English and French (video program in French)" },
           ],
           note: "SPIN, MEDDIC, Challenger, or your own playbook: Sales Unlocked does not replace your methodology.",
@@ -475,8 +485,8 @@ export const translations = {
         },
         methodEyebrow: "The discipline",
         formatsEyebrow: "The formats",
-        formatsTitle: "Four formats, one method.",
-        formatsSubtitle: "Same method, four ways to use it. Start where you are.",
+        formatsTitle: "Five formats, one method.",
+        formatsSubtitle: "Same method, five ways to use it. Start where you are.",
         closeBody:
           "Fifteen minutes is usually enough to know — or to find out that neither method is what you need. I will tell you either way.",
         cycle: ["Learn the gate", "Apply it to a real deal", "Get challenged by the author"],
@@ -1514,7 +1524,7 @@ export const translations = {
     },
 
     footer: {
-      tagline: "Éditeur de méthodes. Deux méthodes, quatre formats.",
+      tagline: "Éditeur de méthodes. Deux méthodes, cinq formats.",
       switchSoftware: "Logiciel Switch",
       compassDiagnostic: "Diagnostic Compass34",
       talkToAuthor: "Parler à l'auteur, 15 min",
@@ -1704,8 +1714,8 @@ export const translations = {
 
     formats: {
       eyebrow: "Les formats",
-      title: "Quatre formats, une méthode.",
-      subtitle: "Même méthode, trois niveaux de profondeur. Commencez là o�� vous en êtes.",
+      title: "Cinq formats, une méthode.",
+      subtitle: "Même méthode, cinq façons de l'utiliser. Commencez là où vous en êtes.",
       progression: ["Lire", "Travailler", "Vivre en équipe", "Appliquer"],
       book: {
         label: "Le livre",
@@ -1714,6 +1724,14 @@ export const translations = {
         ctaEn: "Acheter en anglais",
         ctaFr: "Acheter en français",
         comingSoonNote: "Le livre est en cours d'écriture. Il n'est pas encore disponible.",
+      },
+      masterclass: {
+        label: "La masterclass",
+        step: "Apprendre en une journée",
+        desc: "Une journée en petit groupe pour appliquer la méthode à votre propre cas, avec l'auteur.",
+        meta: "Une journée · Paris · une fois par mois",
+        cta: "Voir les dates et s'inscrire",
+        comingSoonNote: "Inscriptions bientôt ouvertes.",
       },
       guided: {
         label: "Le programme vidéo",
@@ -1756,7 +1774,7 @@ export const translations = {
         title: "Les meilleures entreprises se construisent.",
         titleHighlight: "Les meilleurs deals aussi.",
         subtitle:
-          "Deux méthodes éditées en livre, en programme vidéo, en journée sur site et en logiciel. L'une pour construire une entreprise cohérente, l'autre pour transformer les échanges en décisions.",
+          "Deux méthodes éditées en livre, en masterclass d'une journée, en programme vidéo, en journée sur site et en logiciel. L'une pour construire une entreprise cohérente, l'autre pour transformer les échanges en décisions.",
         signature: "Deux méthodes. Trois façons de les vivre.",
         ctaStartup: "Découvrir Startup Unlocked",
         ctaSales: "Découvrir Sales Unlocked",
@@ -1783,15 +1801,16 @@ export const translations = {
         },
       },
       catalog: {
-        title: "Deux méthodes, quatre formats.",
-        intro: "Chaque méthode se lit, se travaille, se vit en équipe et s'applique au quotidien.",
+        title: "Deux méthodes, cinq formats.",
+        intro: "Chaque méthode se lit, s'apprend en une journée, se travaille, se vit en équipe et s'applique au quotidien.",
         methodHeader: "Méthode",
-        columns: ["Le livre", "Le programme vidéo", "La journée sur site", "Le logiciel"],
+        columns: ["Le livre", "Masterclass une journée", "Le programme vidéo", "La journée sur site", "Le logiciel"],
         startup: {
           name: "Startup Unlocked",
           tag: "stratégie",
           cells: [
             "26 €",
+            "Comment diagnostiquer votre entreprise : 299 € (bientôt disponible)",
             "1 450 €, 10 modules et 4 h avec l'auteur",
             "1 900 € HT, hors déplacement",
             "Compass34 : diagnostic en ligne disponible, version complète à venir",
@@ -1802,7 +1821,8 @@ export const translations = {
           tag: "vente",
           cells: [
             "26 €",
-            "725 €, 5 modules et 2 h avec l'auteur (en français)",
+"Transformer les conversations commerciales en décisions d'achat : 299 €",
+      "725 €, 5 modules et 2 h",
             "1 900 € HT, hors déplacement",
             "Switch : 49,99 € par utilisateur et par mois, essai gratuit",
           ],
@@ -1865,7 +1885,7 @@ export const translations = {
           rows: [
             { label: "Domaine", value: "La stratégie d'entreprise" },
             { label: "Pour qui", value: "Fondateurs et équipes dirigeantes de startups avant la série B" },
-            { label: "Formats", value: "Livre, programme vidéo, journée sur site, logiciel Compass34" },
+            { label: "Formats", value: "Livre, masterclass, programme vidéo, journée sur site, logiciel Compass34" },
             { label: "Langues", value: "Français et anglais" },
           ],
           note: "",
@@ -1884,8 +1904,8 @@ export const translations = {
         ctaMethod: "Découvrir le système",
         methodEyebrow: "Le système",
         formatsEyebrow: "Les formats",
-        formatsTitle: "Quatre formats, une méthode.",
-        formatsSubtitle: "Même méthode, quatre façons de l'utiliser. Commencez là où vous en êtes.",
+        formatsTitle: "Cinq formats, une méthode.",
+        formatsSubtitle: "Même méthode, cinq façons de l'utiliser. Commencez là où vous en êtes.",
         closeBody:
           "Quinze minutes suffisent généralement pour le savoir — ou pour découvrir qu'aucun des deux n'est ce qu'il vous faut. Je vous le dirai franchement.",
         cycle: ["Regarder le module", "L'appliquer à votre entreprise", "Se faire challenger par l'auteur"],
@@ -1927,7 +1947,7 @@ export const translations = {
           rows: [
             { label: "Domaine", value: "La vente B2B complexe" },
             { label: "Pour qui", value: "Fondateurs qui vendent, directeurs commerciaux et commerciaux, de la startup au grand groupe" },
-            { label: "Formats", value: "Livre, programme vidéo, journée sur site, logiciel Switch" },
+            { label: "Formats", value: "Livre, masterclass, programme vidéo, journée sur site, logiciel Switch" },
             { label: "Langues", value: "Français et anglais (programme vidéo en français)" },
           ],
           note: "SPIN, MEDDIC, Challenger, ou votre propre playbook : Sales Unlocked ne remplace pas votre méthodologie.",
@@ -1966,8 +1986,8 @@ export const translations = {
         },
         methodEyebrow: "La discipline",
         formatsEyebrow: "Les formats",
-        formatsTitle: "Quatre formats, une méthode.",
-        formatsSubtitle: "Même méthode, quatre façons de l'utiliser. Commencez là où vous en êtes.",
+        formatsTitle: "Cinq formats, une méthode.",
+        formatsSubtitle: "Même méthode, cinq façons de l'utiliser. Commencez là où vous en êtes.",
         closeBody:
           "Quinze minutes suffisent généralement pour le savoir — ou pour découvrir qu'aucune des deux n'est ce qu'il vous faut. Je vous le dirai franchement.",
         cycle: ["Apprendre la porte", "L'appliquer à un deal réel", "Se faire challenger par l'auteur"],

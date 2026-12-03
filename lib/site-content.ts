@@ -63,6 +63,13 @@ export type GuidedFormat = {
   signup: LocalizedNullable
 }
 
+/** The one-day public masterclass. A null `href` means registration isn't open yet. */
+export type MasterclassFormat = {
+  title: LocalizedString
+  price: LocalizedString
+  href: string | null
+}
+
 export type OnsiteFormat = {
   price: LocalizedString
   priceNote: LocalizedString
@@ -104,6 +111,7 @@ export type Method = {
   slug: string
   theme: MethodTheme
   book: BookFormat
+  masterclass: MasterclassFormat
   guided: GuidedFormat
   onsite: OnsiteFormat
 }
@@ -135,6 +143,11 @@ export const methods: Record<MethodKey, Method> = {
       },
       price: { en: "€26", fr: "26 €" },
       buy: { en: "https://a.co/d/dveCYfg", fr: "https://amzn.eu/d/7DKBoCU" },
+    },
+    masterclass: {
+      title: { en: "How to diagnose your company", fr: "Comment diagnostiquer votre entreprise" },
+      price: { en: "€299", fr: "299 €" },
+      href: null,
     },
     guided: {
       moduleCount: 10,
@@ -185,6 +198,14 @@ export const methods: Record<MethodKey, Method> = {
         en: "https://www.amazon.com/dp/2959564642",
         fr: "https://www.amazon.fr/dp/2959564634",
       },
+    },
+    masterclass: {
+      title: {
+        en: "Turn sales conversations into buying decisions",
+        fr: "Transformer les conversations commerciales en décisions d'achat",
+      },
+      price: { en: "€299", fr: "299 €" },
+      href: "/sales-unlocked/masterclass",
     },
     guided: {
       moduleCount: 5,
