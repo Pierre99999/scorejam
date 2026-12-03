@@ -101,7 +101,7 @@ export function MethodPage({ method }: { method: MethodKey }) {
                     href="/sales-unlocked/seminar"
                     className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 font-semibold transition-colors ${th.onSurfaceBorder} ${th.onSurface} ${th.onSurfaceHover}`}
                   >
-                    {language === "fr" ? "Séminaire" : "Seminar"}
+                    Masterclass
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </>
