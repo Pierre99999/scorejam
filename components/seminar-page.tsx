@@ -279,7 +279,7 @@ const CONTENT: Record<
       "Votre travail n'est pas de convaincre quelqu'un d'acheter. C'est de comprendre ce qui le fait décider.",
       "Une journée pour repenser tout ce que vous pensiez savoir sur la vente.",
     ],
-    meta: ["2 décembre ou 18 janvier", "Paris", "8 heures", "249 €"],
+    meta: ["18 janvier ou 23 février", "Paris", "8 heures", "249 €"],
   problemTitle: "Vous ne perdez pas vos ventes au moment où vos prospects disent non.",
   problemLead: [
   "Vous les perdez bien avant. Lorsque vous prenez leurs déclarations pour des décisions, leurs intérêts pour des intentions et vos hypothèses pour des faits.",
@@ -367,12 +367,12 @@ const CONTENT: Record<
     closingTitle: "Et si vous arrêtiez enfin de courir après vos prospects ?",
     closingLead: "Une journée pour changer définitivement votre manière d'aborder la vente.",
     closing:
-      "Une journée avec Pierre Gaubil. Le 2 décembre ou le 18 janvier, à Paris. 249 €, plus le livre Sales Unlocked (26 €).",
+      "Une journée avec Pierre Gaubil. Le 18 janvier ou le 23 février, à Paris. 249 €, plus le livre Sales Unlocked (26 €).",
     cta: "Je réserve ma place",
     chooseDate: "Choisissez votre date",
     sessions: [
-      { id: "2026-12-02", label: "Mercredi 2 décembre", detail: "Paris · 9h – 17h" },
       { id: "2027-01-18", label: "Lundi 18 janvier", detail: "Paris · 9h – 17h" },
+      { id: "2027-02-23", label: "Mardi 23 février", detail: "Paris · 9h – 17h" },
     ],
     newTab: "ouvre un nouvel onglet",
     booking: {
@@ -397,7 +397,7 @@ const CONTENT: Record<
       "Your job isn't to convince someone to buy. It's to understand what makes them decide.",
       "One day to rethink everything you thought you knew about selling.",
     ],
-    meta: ["December 2 or January 18", "Paris", "8 hours", "€249"],
+    meta: ["January 18 or February 23", "Paris", "8 hours", "€249"],
   problemTitle: "You don't lose your deals when your prospects say no.",
   problemLead: [
   "You lose them long before. When you take their statements for decisions, their interest for intent, and your assumptions for facts.",
@@ -485,12 +485,12 @@ const CONTENT: Record<
     closingTitle: "What if you finally stopped chasing your prospects?",
     closingLead: "One day to permanently change the way you approach selling.",
     closing:
-      "A day with Pierre Gaubil. December 2 or January 18, in Paris. €249, plus the Sales Unlocked book (€26).",
+      "A day with Pierre Gaubil. January 18 or February 23, in Paris. €249, plus the Sales Unlocked book (€26).",
     cta: "Book my place",
     chooseDate: "Choose your date",
     sessions: [
-      { id: "2026-12-02", label: "Wednesday, December 2", detail: "Paris · 9am – 5pm" },
       { id: "2027-01-18", label: "Monday, January 18", detail: "Paris · 9am – 5pm" },
+      { id: "2027-02-23", label: "Tuesday, February 23", detail: "Paris · 9am – 5pm" },
     ],
     newTab: "opens a new tab",
     booking: {
