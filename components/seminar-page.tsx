@@ -15,6 +15,9 @@ const BOOKING_URL = "https://buy.stripe.com/6oU4gzcBkczT8xSgmc0co01"
 const bookingUrlFor = (sessionId: string) =>
   `${BOOKING_URL}?client_reference_id=seminar-${sessionId}`
 
+/** The Sales Unlocked book is required to attend; it's bought separately on Amazon. */
+const BOOK_URL = "https://www.amazon.fr/dp/2959564634"
+
 type Lang = "fr" | "en"
 
 type SeminarTestimonial = {
@@ -254,6 +257,17 @@ const CONTENT: Record<
     closing: string
     cta: string
     newTab: string
+    booking: {
+      intro: string
+      bookStep: string
+      bookTitle: string
+      bookPrice: string
+      bookCta: string
+      bookConfirm: string
+      seminarStep: string
+      seminarPrice: string
+      locked: string
+    }
     guaranteeTitle: string
     guarantee: string
   }
@@ -265,7 +279,7 @@ const CONTENT: Record<
       "Votre travail n'est pas de convaincre quelqu'un d'acheter. C'est de comprendre ce qui le fait décider.",
       "Une journée pour repenser tout ce que vous pensiez savoir sur la vente.",
     ],
-    meta: ["2 décembre ou 18 janvier", "Paris", "8 heures", "249 €"],
+    meta: ["18 janvier ou 23 février", "Paris", "8 heures", "249 €"],
   problemTitle: "Vous ne perdez pas vos ventes au moment où vos prospects disent non.",
   problemLead: [
   "Vous les perdez bien avant. Lorsque vous prenez leurs déclarations pour des décisions, leurs intérêts pour des intentions et vos hypothèses pour des faits.",
@@ -352,14 +366,26 @@ const CONTENT: Record<
     testimonialsShowLess: "Réduire",
     closingTitle: "Et si vous arrêtiez enfin de courir après vos prospects ?",
     closingLead: "Une journée pour changer définitivement votre manière d'aborder la vente.",
-    closing: "Une journée avec Pierre Gaubil. Le 2 décembre ou le 18 janvier, à Paris. 249 €.",
+    closing:
+      "Une journée avec Pierre Gaubil. Le 18 janvier ou le 23 février, à Paris. 249 €, plus le livre Sales Unlocked (26 €).",
     cta: "Je réserve ma place",
     chooseDate: "Choisissez votre date",
     sessions: [
-      { id: "2026-12-02", label: "Mercredi 2 décembre", detail: "Paris · 9h – 17h" },
       { id: "2027-01-18", label: "Lundi 18 janvier", detail: "Paris · 9h – 17h" },
+      { id: "2027-02-23", label: "Mardi 23 février", detail: "Paris · 9h – 17h" },
     ],
     newTab: "ouvre un nouvel onglet",
+    booking: {
+      intro: "L'inscription comprend le séminaire et le livre Sales Unlocked, qui sert de support à la journée.",
+      bookStep: "1. Le livre",
+      bookTitle: "Sales Unlocked",
+      bookPrice: "26 €",
+      bookCta: "Acheter sur Amazon",
+      bookConfirm: "J'ai acheté le livre Sales Unlocked",
+      seminarStep: "2. Le séminaire",
+      seminarPrice: "249 €",
+      locked: "Confirmez l'achat du livre pour choisir votre date.",
+    },
     guaranteeTitle: "Satisfait ou remboursé",
     guarantee:
       "Je crois tellement à ce séminaire que si vous n'êtes pas satisfait, je vous rembourse la journée.",
@@ -371,7 +397,7 @@ const CONTENT: Record<
       "Your job isn't to convince someone to buy. It's to understand what makes them decide.",
       "One day to rethink everything you thought you knew about selling.",
     ],
-    meta: ["December 2 or January 18", "Paris", "8 hours", "€249"],
+    meta: ["January 18 or February 23", "Paris", "8 hours", "€249"],
   problemTitle: "You don't lose your deals when your prospects say no.",
   problemLead: [
   "You lose them long before. When you take their statements for decisions, their interest for intent, and your assumptions for facts.",
@@ -458,25 +484,38 @@ const CONTENT: Record<
     testimonialsShowLess: "Show less",
     closingTitle: "What if you finally stopped chasing your prospects?",
     closingLead: "One day to permanently change the way you approach selling.",
-    closing: "A day with Pierre Gaubil. December 2 or January 18, in Paris. €249.",
+    closing:
+      "A day with Pierre Gaubil. January 18 or February 23, in Paris. €249, plus the Sales Unlocked book (€26).",
     cta: "Book my place",
     chooseDate: "Choose your date",
     sessions: [
-      { id: "2026-12-02", label: "Wednesday, December 2", detail: "Paris · 9am – 5pm" },
       { id: "2027-01-18", label: "Monday, January 18", detail: "Paris · 9am – 5pm" },
+      { id: "2027-02-23", label: "Tuesday, February 23", detail: "Paris · 9am – 5pm" },
     ],
     newTab: "opens a new tab",
+    booking: {
+      intro: "Registration includes the seminar and the Sales Unlocked book, which the day is built on.",
+      bookStep: "1. The book",
+      bookTitle: "Sales Unlocked",
+      bookPrice: "€26",
+      bookCta: "Buy on Amazon",
+      bookConfirm: "I've bought the Sales Unlocked book",
+      seminarStep: "2. The seminar",
+      seminarPrice: "€249",
+      locked: "Confirm you've bought the book to choose your date.",
+    },
     guaranteeTitle: "Satisfied or refunded",
     guarantee:
       "I believe in this seminar so much that if you're not satisfied, I'll refund the day.",
   },
 }
 
-export function SeminarPage() {
-  const { language } = useLanguage()
-  const t = CONTENT[language]
+type SeminarContent = (typeof CONTENT)[Lang]
 
-  const ReserveButton = ({ className = "" }: { className?: string }) => (
+function ReserveButton({ t, className = "" }: { t: SeminarContent; className?: string }) {
+  const [hasBook, setHasBook] = useState(false)
+
+  return (
     <Popover>
       <PopoverTrigger asChild>
         <button
@@ -490,19 +529,59 @@ export function SeminarPage() {
       <PopoverContent
         align="start"
         sideOffset={10}
-        className="w-80 rounded-2xl border-line bg-paper p-2 text-navy shadow-lg"
+        className="w-[22rem] max-w-[calc(100vw-2rem)] rounded-2xl border-line bg-paper p-3 text-navy shadow-lg"
       >
-        <p className="px-3 pb-2 pt-2 text-xs font-semibold uppercase tracking-[0.16em] text-navy/60">
-          {t.chooseDate}
-        </p>
+        <p className="px-2 pb-3 pt-1 text-sm leading-relaxed text-navy/75">{t.booking.intro}</p>
+
+        <div className="flex flex-col gap-3 rounded-xl border border-line p-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-navy/60">{t.booking.bookStep}</p>
+          <div className="flex items-baseline justify-between gap-4">
+            <span className="font-serif text-lg leading-snug">{t.booking.bookTitle}</span>
+            <span className="text-sm font-semibold">{t.booking.bookPrice}</span>
+          </div>
+          <a
+            href={BOOK_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-navy px-4 py-2 text-sm font-semibold transition-colors hover:bg-navy hover:text-white"
+          >
+            {t.booking.bookCta}
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <span className="sr-only">({t.newTab})</span>
+          </a>
+          <label className="flex cursor-pointer items-start gap-3 text-sm leading-relaxed">
+            <input
+              type="checkbox"
+              checked={hasBook}
+              onChange={(e) => setHasBook(e.target.checked)}
+              className="mt-1 h-4 w-4 shrink-0 accent-navy"
+            />
+            {t.booking.bookConfirm}
+          </label>
+        </div>
+
+        <div className="mt-3 flex items-baseline justify-between px-2 pt-1">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-navy/60">
+            {t.booking.seminarStep} · {t.chooseDate}
+          </p>
+          <span className="text-sm font-semibold">{t.booking.seminarPrice}</span>
+        </div>
+        {!hasBook && (
+          <p className="px-2 pt-1 text-sm text-navy/60" role="status">
+            {t.booking.locked}
+          </p>
+        )}
         <ul className="flex flex-col">
           {t.sessions.map((session) => (
             <li key={session.id}>
               <a
-                href={bookingUrlFor(session.id)}
+                href={hasBook ? bookingUrlFor(session.id) : undefined}
+                aria-disabled={!hasBook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 rounded-xl px-3 py-3 transition-colors hover:bg-navy/5 focus-visible:bg-navy/5 focus-visible:outline-none"
+                className={`group flex items-center justify-between gap-4 rounded-xl px-2 py-3 transition-colors focus-visible:outline-none ${
+                  hasBook ? "hover:bg-navy/5 focus-visible:bg-navy/5" : "cursor-not-allowed opacity-40"
+                }`}
               >
                 <span className="flex flex-col">
                   <span className="font-serif text-lg leading-snug">{session.label}</span>
@@ -520,6 +599,11 @@ export function SeminarPage() {
       </PopoverContent>
     </Popover>
   )
+}
+
+export function SeminarPage() {
+  const { language } = useLanguage()
+  const t = CONTENT[language]
 
   return (
     <div className="min-h-screen bg-paper">
@@ -556,7 +640,7 @@ export function SeminarPage() {
             ))}
           </ul>
           <div className="mt-10">
-            <ReserveButton />
+            <ReserveButton t={t} />
           </div>
         </div>
       </section>
@@ -705,12 +789,17 @@ export function SeminarPage() {
         className="border-b border-line bg-orange px-6 py-20 text-navy-deep md:px-10 md:py-28"
       >
         <div className="mx-auto max-w-[900px]">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-deep/75">
-            {t.program.eyebrow} <span aria-hidden="true">·</span> {t.program.hours}
-          </p>
+          <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b-2 border-white/80 pb-6">
+            <p className="font-serif text-6xl font-semibold uppercase leading-none tracking-tight text-white md:text-8xl">
+              {t.program.eyebrow}
+            </p>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-navy-deep md:text-base">
+              {t.program.hours}
+            </p>
+          </div>
           <h2
             id="seminar-program"
-            className="mt-4 text-balance font-serif text-4xl font-normal leading-tight text-navy-deep md:text-5xl"
+            className="mt-10 text-balance font-serif text-4xl font-normal leading-tight text-navy-deep md:text-5xl"
           >
             {t.program.title}
           </h2>
@@ -776,7 +865,7 @@ export function SeminarPage() {
           <p className="text-balance font-serif text-2xl font-normal leading-snug text-navy md:text-3xl">
             {t.closing}
           </p>
-          <ReserveButton />
+          <ReserveButton t={t} />
           <div className="flex max-w-[640px] flex-col gap-2 border-t border-navy/15 pt-6">
             <p className="font-serif text-xl font-normal text-navy">{t.guaranteeTitle}</p>
             <p className="text-pretty text-base leading-relaxed text-navy/80">{t.guarantee}</p>
