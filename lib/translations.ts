@@ -305,13 +305,13 @@ export const translations = {
         title: "Two methods, five formats.",
         intro: "Each method can be read, learned in a day, worked through, lived as a team and applied every day.",
         methodHeader: "Method",
-        columns: ["The book", "The masterclass", "The video program", "The on-site day", "The software"],
+        columns: ["The book", "One-day masterclass", "The video program", "The on-site day", "The software"],
         startup: {
           name: "Startup Unlocked",
           tag: "strategy",
           cells: [
             "€26",
-            "How to diagnose your company: €299, one day (coming soon)",
+            "How to diagnose your company: €299 (coming soon)",
             "€1,450, 10 modules and 4 h with the author",
             "€1,900 excl. tax, excl. travel",
             "Compass34: online diagnostic available, full version coming",
@@ -322,8 +322,8 @@ export const translations = {
           tag: "sales",
           cells: [
             "€26",
-            "Turn sales conversations into buying decisions: €299, one day in Paris",
-            "€725, 5 modules and 2 h with the author (in French)",
+"Turn sales conversations into buying decisions: €299",
+      "€725, 5 modules and 2 h",
             "€1,900 excl. tax, excl. travel",
             "Switch: €49.99 per user per month, free trial",
           ],
@@ -1804,13 +1804,13 @@ export const translations = {
         title: "Deux méthodes, cinq formats.",
         intro: "Chaque méthode se lit, s'apprend en une journée, se travaille, se vit en équipe et s'applique au quotidien.",
         methodHeader: "Méthode",
-        columns: ["Le livre", "La masterclass", "Le programme vidéo", "La journée sur site", "Le logiciel"],
+        columns: ["Le livre", "Masterclass une journée", "Le programme vidéo", "La journée sur site", "Le logiciel"],
         startup: {
           name: "Startup Unlocked",
           tag: "stratégie",
           cells: [
             "26 €",
-            "Comment diagnostiquer votre entreprise : 299 €, une journée (bientôt disponible)",
+            "Comment diagnostiquer votre entreprise : 299 € (bientôt disponible)",
             "1 450 €, 10 modules et 4 h avec l'auteur",
             "1 900 € HT, hors déplacement",
             "Compass34 : diagnostic en ligne disponible, version complète à venir",
@@ -1821,8 +1821,8 @@ export const translations = {
           tag: "vente",
           cells: [
             "26 €",
-            "Transformer les conversations commerciales en décisions d'achat : 299 €, une journée à Paris",
-            "725 €, 5 modules et 2 h avec l'auteur (en français)",
+"Transformer les conversations commerciales en décisions d'achat : 299 €",
+      "725 €, 5 modules et 2 h",
             "1 900 € HT, hors déplacement",
             "Switch : 49,99 € par utilisateur et par mois, essai gratuit",
           ],
