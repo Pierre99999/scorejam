@@ -215,8 +215,8 @@ export const translations = {
     /** Shared vocabulary for the three formats. */
     formats: {
       eyebrow: "The formats",
-      title: "Four formats, one method.",
-      subtitle: "Same method, four ways to use it. Start where you are.",
+      title: "Five formats, one method.",
+      subtitle: "Same method, five ways to use it. Start where you are.",
       progression: ["Read", "Work through", "Live as a team", "Apply"],
       book: {
         label: "The Book",
@@ -225,6 +225,14 @@ export const translations = {
         ctaEn: "Buy in English",
         ctaFr: "Acheter en français",
         comingSoonNote: "The book is being written. It is not available yet.",
+      },
+      masterclass: {
+        label: "The Masterclass",
+        step: "Learn in a day",
+        desc: "One day in a small group to apply the method to your own case, with the author.",
+        meta: "One day · Paris · once a month",
+        cta: "See dates and register",
+        comingSoonNote: "Registration opens soon.",
       },
       guided: {
         label: "The Video Program",
@@ -398,8 +406,8 @@ export const translations = {
         methodEyebrow: "The system",
         // Each method page names its own practice: Startup says "system", Sales says "discipline".
         formatsEyebrow: "The formats",
-        formatsTitle: "Four formats, one method.",
-        formatsSubtitle: "Same method, four ways to use it. Start where you are.",
+        formatsTitle: "Five formats, one method.",
+        formatsSubtitle: "Same method, five ways to use it. Start where you are.",
         closeBody:
           "Fifteen minutes is usually enough to know — or to find out that neither one is what you need. I will tell you either way.",
         cycle: ["Watch the module", "Apply it to your company", "Get challenged by the author"],
@@ -477,8 +485,8 @@ export const translations = {
         },
         methodEyebrow: "The discipline",
         formatsEyebrow: "The formats",
-        formatsTitle: "Four formats, one method.",
-        formatsSubtitle: "Same method, four ways to use it. Start where you are.",
+        formatsTitle: "Five formats, one method.",
+        formatsSubtitle: "Same method, five ways to use it. Start where you are.",
         closeBody:
           "Fifteen minutes is usually enough to know — or to find out that neither method is what you need. I will tell you either way.",
         cycle: ["Learn the gate", "Apply it to a real deal", "Get challenged by the author"],
@@ -1706,8 +1714,8 @@ export const translations = {
 
     formats: {
       eyebrow: "Les formats",
-      title: "Quatre formats, une méthode.",
-      subtitle: "Même méthode, trois niveaux de profondeur. Commencez là o�� vous en êtes.",
+      title: "Cinq formats, une méthode.",
+      subtitle: "Même méthode, cinq façons de l'utiliser. Commencez là où vous en êtes.",
       progression: ["Lire", "Travailler", "Vivre en équipe", "Appliquer"],
       book: {
         label: "Le livre",
@@ -1716,6 +1724,14 @@ export const translations = {
         ctaEn: "Acheter en anglais",
         ctaFr: "Acheter en français",
         comingSoonNote: "Le livre est en cours d'écriture. Il n'est pas encore disponible.",
+      },
+      masterclass: {
+        label: "La masterclass",
+        step: "Apprendre en une journée",
+        desc: "Une journée en petit groupe pour appliquer la méthode à votre propre cas, avec l'auteur.",
+        meta: "Une journée · Paris · une fois par mois",
+        cta: "Voir les dates et s'inscrire",
+        comingSoonNote: "Inscriptions bientôt ouvertes.",
       },
       guided: {
         label: "Le programme vidéo",
@@ -1888,8 +1904,8 @@ export const translations = {
         ctaMethod: "Découvrir le système",
         methodEyebrow: "Le système",
         formatsEyebrow: "Les formats",
-        formatsTitle: "Quatre formats, une méthode.",
-        formatsSubtitle: "Même méthode, quatre façons de l'utiliser. Commencez là où vous en êtes.",
+        formatsTitle: "Cinq formats, une méthode.",
+        formatsSubtitle: "Même méthode, cinq façons de l'utiliser. Commencez là où vous en êtes.",
         closeBody:
           "Quinze minutes suffisent généralement pour le savoir — ou pour découvrir qu'aucun des deux n'est ce qu'il vous faut. Je vous le dirai franchement.",
         cycle: ["Regarder le module", "L'appliquer à votre entreprise", "Se faire challenger par l'auteur"],
@@ -1970,8 +1986,8 @@ export const translations = {
         },
         methodEyebrow: "La discipline",
         formatsEyebrow: "Les formats",
-        formatsTitle: "Quatre formats, une méthode.",
-        formatsSubtitle: "Même méthode, quatre façons de l'utiliser. Commencez là où vous en êtes.",
+        formatsTitle: "Cinq formats, une méthode.",
+        formatsSubtitle: "Même méthode, cinq façons de l'utiliser. Commencez là où vous en êtes.",
         closeBody:
           "Quinze minutes suffisent généralement pour le savoir — ou pour découvrir qu'aucune des deux n'est ce qu'il vous faut. Je vous le dirai franchement.",
         cycle: ["Apprendre la porte", "L'appliquer à un deal réel", "Se faire challenger par l'auteur"],

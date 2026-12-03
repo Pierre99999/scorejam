@@ -19,7 +19,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { ArrowRight, BookOpen, Users, MapPin, Check, ExternalLink, Plus, Monitor } from "lucide-react"
+import { ArrowRight, BookOpen, Users, MapPin, Check, ExternalLink, Plus, Monitor, Presentation } from "lucide-react"
 
 export function MethodPage({ method }: { method: MethodKey }) {
   const { language } = useLanguage()
@@ -277,7 +277,7 @@ export function MethodPage({ method }: { method: MethodKey }) {
           </h2>
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{t.formatsSubtitle}</p>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {/* --- Book --- */}
             <article className="flex h-full flex-col rounded-2xl border border-line bg-white p-7">
               <header>
@@ -349,6 +349,42 @@ export function MethodPage({ method }: { method: MethodKey }) {
               </div>
             </article>
 
+            {/* --- Masterclass --- */}
+            <article className="flex h-full flex-col rounded-2xl border border-line bg-white p-6">
+              <header>
+                <div className={`flex items-center gap-2 ${th.accentText}`}>
+                  <Presentation className="h-5 w-5" aria-hidden="true" />
+                  <span className="text-xs font-semibold uppercase tracking-wider">{fm.masterclass.step}</span>
+                </div>
+                <h3 className="mt-4 font-serif text-2xl text-navy">{fm.masterclass.label}</h3>
+              </header>
+
+              <p className="mt-6 text-pretty font-serif text-xl leading-snug text-navy">
+                &laquo;&nbsp;{cfg.masterclass.title[language]}&nbsp;&raquo;
+              </p>
+              <p className="mt-4 leading-relaxed text-muted">{fm.masterclass.desc}</p>
+              <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-muted">
+                {fm.masterclass.meta}
+              </p>
+
+              <div className="mt-auto pt-6">
+                <p className="mb-3 font-serif text-2xl text-navy">{cfg.masterclass.price[language]}</p>
+                {cfg.masterclass.href ? (
+                  <Link
+                    href={cfg.masterclass.href}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-navy px-5 py-3 font-semibold text-white transition-colors hover:bg-navy-deep"
+                  >
+                    {fm.masterclass.cta}
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <p className="rounded-xl border border-line bg-paper-2 px-4 py-3 text-sm text-muted">
+                    {fm.masterclass.comingSoonNote}
+                  </p>
+                )}
+              </div>
+            </article>
+
             {/* --- Guided program (highlighted) --- */}
             <article className={`flex h-full flex-col rounded-2xl border-2 bg-white p-7 shadow-lg ${th.accentBorder}`}>
               <header>
@@ -359,7 +395,7 @@ export function MethodPage({ method }: { method: MethodKey }) {
                 <h3 className="mt-4 font-serif text-2xl text-navy">{fm.guided.label}</h3>
               </header>
 
-              <div className="mt-6 flex gap-3">
+              <div className="mt-6 flex gap-3 xl:flex-col">
                 <div className="flex-1 rounded-xl bg-paper-2 px-4 py-3 text-center">
                   <div className="font-serif text-2xl text-navy">{cfg.guided.moduleCount}</div>
                   <div className="text-xs text-muted">{fm.guided.modulesLabel}</div>
