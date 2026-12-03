@@ -2,12 +2,12 @@ import type { Metadata } from "next"
 import { SeminarPage } from "@/components/seminar-page"
 
 export const metadata: Metadata = {
-  title: "Séminaire Sales Unlocked — Masterclass Switch | 34 Elements",
+  title: "Masterclass Sales Unlocked — Transformer les conversations commerciales en décisions d'achat | 34 Elements",
   description:
-    "Une journée avec Pierre Gaubil pour voir la vente autrement. Masterclass Switch : le 18 janvier, à Paris, 8 heures, 249 €.",
+    "Une journée avec Pierre Gaubil pour transformer les conversations commerciales en décisions d'achat. Le 18 janvier, à Paris, 8 heures, 299 €.",
   alternates: { canonical: "/sales-unlocked/seminar" },
   openGraph: {
-    title: "Séminaire Sales Unlocked — Masterclass Switch",
+    title: "Masterclass Sales Unlocked — Transformer les conversations commerciales en décisions d'achat",
     description: "Vous allez voir la vente autrement. Et vendre autrement. Le 18 janvier, à Paris.",
     url: "/sales-unlocked/seminar",
     type: "website",

@@ -48,6 +48,7 @@ export function HomePage() {
       theme: startup.theme,
       cells: [
         { href: startup.book.buy[language] ?? "/startup-unlocked" },
+        { href: startup.masterclass.href ?? "/startup-unlocked" },
         { href: startup.guided.signup[language] ?? startup.guided.signup.fr ?? "/startup-unlocked" },
         { href: startup.onsite.cta },
         { href: links.freeDiagnostic[language] },
@@ -61,6 +62,7 @@ export function HomePage() {
       theme: sales.theme,
       cells: [
         { href: sales.book.buy[language] ?? "/sales-unlocked" },
+        { href: sales.masterclass.href ?? "/sales-unlocked" },
         { href: sales.guided.signup[language] ?? sales.guided.signup.fr ?? "/sales-unlocked" },
         { href: sales.onsite.cta },
         { href: links.switchApp },
@@ -167,7 +169,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* ---------- Catalogue: two methods, four formats ---------- */}
+      {/* ---------- Catalogue: two methods, five formats ---------- */}
       <section className="px-6 py-20 md:px-10 md:py-24">
         <div className="mx-auto max-w-[1180px]">
           <h2 className="max-w-3xl text-balance font-serif text-3xl font-normal leading-tight text-navy md:text-4xl lg:text-5xl">
@@ -180,7 +182,7 @@ export function HomePage() {
             <table className="w-full table-fixed border-collapse text-left">
               <thead>
                 <tr className="border-b border-line bg-paper-2">
-                  <th scope="col" className="w-[19%] px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+                  <th scope="col" className="w-[17%] px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-muted">
                     {tc.methodHeader}
                   </th>
                   {tc.columns.map((col) => (

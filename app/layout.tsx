@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description:
-    "Two methods, Startup Unlocked and Sales Unlocked, available as a book, a video program, an on-site day and software.",
+    "Two methods, Startup Unlocked and Sales Unlocked, available as a book, a one-day masterclass, a video program, an on-site day and software.",
   icons: {
     icon: "/images/34elements-logo.png",
     apple: "/images/34elements-logo.png",

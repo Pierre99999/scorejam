@@ -26,7 +26,7 @@ export const translations = {
     },
 
     footer: {
-      tagline: "Method publisher. Two methods, four formats.",
+      tagline: "Method publisher. Two methods, five formats.",
       switchSoftware: "Switch software",
       compassDiagnostic: "Compass34 diagnostic",
       talkToAuthor: "Talk to the author, 15 min",
@@ -267,7 +267,7 @@ export const translations = {
         title: "The best companies are built.",
         titleHighlight: "The best deals are too.",
         subtitle:
-          "Two methods, published as a book, a video program, an on-site day and software. One to build a coherent company, one to turn conversations into decisions.",
+          "Two methods, published as a book, a one-day masterclass, a video program, an on-site day and software. One to build a coherent company, one to turn conversations into decisions.",
         signature: "Two methods. Three ways to live them.",
         ctaStartup: "Discover Startup Unlocked",
         ctaSales: "Discover Sales Unlocked",
@@ -294,15 +294,16 @@ export const translations = {
         },
       },
       catalog: {
-        title: "Two methods, four formats.",
-        intro: "Each method can be read, worked through, lived as a team and applied every day.",
+        title: "Two methods, five formats.",
+        intro: "Each method can be read, learned in a day, worked through, lived as a team and applied every day.",
         methodHeader: "Method",
-        columns: ["The book", "The video program", "The on-site day", "The software"],
+        columns: ["The book", "The masterclass", "The video program", "The on-site day", "The software"],
         startup: {
           name: "Startup Unlocked",
           tag: "strategy",
           cells: [
             "€26",
+            "How to diagnose your company: €299, one day (coming soon)",
             "€1,450, 10 modules and 4 h with the author",
             "€1,900 excl. tax, excl. travel",
             "Compass34: online diagnostic available, full version coming",
@@ -313,6 +314,7 @@ export const translations = {
           tag: "sales",
           cells: [
             "€26",
+            "Turn sales conversations into buying decisions: €299, one day in Paris",
             "€725, 5 modules and 2 h with the author (in French)",
             "€1,900 excl. tax, excl. travel",
             "Switch: €49.99 per user per month, free trial",
@@ -376,7 +378,7 @@ export const translations = {
           rows: [
             { label: "Domain", value: "Company strategy" },
             { label: "For whom", value: "Founders and leadership teams of startups before Series B" },
-            { label: "Formats", value: "Book, video program, on-site day, Compass34 software" },
+            { label: "Formats", value: "Book, masterclass, video program, on-site day, Compass34 software" },
             { label: "Languages", value: "English and French" },
           ],
           note: "",
@@ -439,7 +441,7 @@ export const translations = {
           rows: [
             { label: "Domain", value: "Complex B2B sales" },
             { label: "For whom", value: "Founders who sell, sales leaders and reps, from startup to enterprise" },
-            { label: "Formats", value: "Book, video program, on-site day, Switch software" },
+            { label: "Formats", value: "Book, masterclass, video program, on-site day, Switch software" },
             { label: "Languages", value: "English and French (video program in French)" },
           ],
           note: "SPIN, MEDDIC, Challenger, or your own playbook: Sales Unlocked does not replace your methodology.",
@@ -1514,7 +1516,7 @@ export const translations = {
     },
 
     footer: {
-      tagline: "Éditeur de méthodes. Deux méthodes, quatre formats.",
+      tagline: "Éditeur de méthodes. Deux méthodes, cinq formats.",
       switchSoftware: "Logiciel Switch",
       compassDiagnostic: "Diagnostic Compass34",
       talkToAuthor: "Parler à l'auteur, 15 min",
@@ -1756,7 +1758,7 @@ export const translations = {
         title: "Les meilleures entreprises se construisent.",
         titleHighlight: "Les meilleurs deals aussi.",
         subtitle:
-          "Deux méthodes éditées en livre, en programme vidéo, en journée sur site et en logiciel. L'une pour construire une entreprise cohérente, l'autre pour transformer les échanges en décisions.",
+          "Deux méthodes éditées en livre, en masterclass d'une journée, en programme vidéo, en journée sur site et en logiciel. L'une pour construire une entreprise cohérente, l'autre pour transformer les échanges en décisions.",
         signature: "Deux méthodes. Trois façons de les vivre.",
         ctaStartup: "Découvrir Startup Unlocked",
         ctaSales: "Découvrir Sales Unlocked",
@@ -1783,15 +1785,16 @@ export const translations = {
         },
       },
       catalog: {
-        title: "Deux méthodes, quatre formats.",
-        intro: "Chaque méthode se lit, se travaille, se vit en équipe et s'applique au quotidien.",
+        title: "Deux méthodes, cinq formats.",
+        intro: "Chaque méthode se lit, s'apprend en une journée, se travaille, se vit en équipe et s'applique au quotidien.",
         methodHeader: "Méthode",
-        columns: ["Le livre", "Le programme vidéo", "La journée sur site", "Le logiciel"],
+        columns: ["Le livre", "La masterclass", "Le programme vidéo", "La journée sur site", "Le logiciel"],
         startup: {
           name: "Startup Unlocked",
           tag: "stratégie",
           cells: [
             "26 €",
+            "Comment diagnostiquer votre entreprise : 299 €, une journée (bientôt disponible)",
             "1 450 €, 10 modules et 4 h avec l'auteur",
             "1 900 € HT, hors déplacement",
             "Compass34 : diagnostic en ligne disponible, version complète à venir",
@@ -1802,6 +1805,7 @@ export const translations = {
           tag: "vente",
           cells: [
             "26 €",
+            "Transformer les conversations commerciales en décisions d'achat : 299 €, une journée à Paris",
             "725 €, 5 modules et 2 h avec l'auteur (en français)",
             "1 900 € HT, hors déplacement",
             "Switch : 49,99 € par utilisateur et par mois, essai gratuit",
@@ -1865,7 +1869,7 @@ export const translations = {
           rows: [
             { label: "Domaine", value: "La stratégie d'entreprise" },
             { label: "Pour qui", value: "Fondateurs et équipes dirigeantes de startups avant la série B" },
-            { label: "Formats", value: "Livre, programme vidéo, journée sur site, logiciel Compass34" },
+            { label: "Formats", value: "Livre, masterclass, programme vidéo, journée sur site, logiciel Compass34" },
             { label: "Langues", value: "Français et anglais" },
           ],
           note: "",
@@ -1927,7 +1931,7 @@ export const translations = {
           rows: [
             { label: "Domaine", value: "La vente B2B complexe" },
             { label: "Pour qui", value: "Fondateurs qui vendent, directeurs commerciaux et commerciaux, de la startup au grand groupe" },
-            { label: "Formats", value: "Livre, programme vidéo, journée sur site, logiciel Switch" },
+            { label: "Formats", value: "Livre, masterclass, programme vidéo, journée sur site, logiciel Switch" },
             { label: "Langues", value: "Français et anglais (programme vidéo en français)" },
           ],
           note: "SPIN, MEDDIC, Challenger, ou votre propre playbook : Sales Unlocked ne remplace pas votre méthodologie.",

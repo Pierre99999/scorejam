@@ -8,7 +8,10 @@ import { SiteFooter } from "@/components/site-footer"
 import { ArrowRight, ChevronDown } from "lucide-react"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 
-/** Where a seat is reserved — Stripe payment link for the masterclass. */
+/**
+ * Where a seat is reserved — Stripe payment link for the masterclass.
+ * TODO: this link still charges €249; replace it with the €299 payment link.
+ */
 const BOOKING_URL = "https://buy.stripe.com/6oU4gzcBkczT8xSgmc0co01"
 
 /** Stripe stores client_reference_id on the payment, so each booking shows which session it is for. */
@@ -273,13 +276,13 @@ const CONTENT: Record<
   }
 > = {
   fr: {
-    eyebrow: "Masterclass Switch",
+    eyebrow: "Masterclass · Transformer les conversations commerciales en décisions d'achat",
     title: ["La plupart des commerciaux essaient de vendre.", "C'est bien ça le problème."],
     lead: [
       "Votre travail n'est pas de convaincre quelqu'un d'acheter. C'est de comprendre ce qui le fait décider.",
       "Une journée pour repenser tout ce que vous pensiez savoir sur la vente.",
     ],
-    meta: ["18 janvier ou 23 février", "Paris", "8 heures", "249 €"],
+    meta: ["18 janvier ou 23 février", "Paris", "8 heures", "299 €"],
   problemTitle: "Vous ne perdez pas vos ventes au moment où vos prospects disent non.",
   problemLead: [
   "Vous les perdez bien avant. Lorsque vous prenez leurs déclarations pour des décisions, leurs intérêts pour des intentions et vos hypothèses pour des faits.",
@@ -367,7 +370,7 @@ const CONTENT: Record<
     closingTitle: "Et si vous arrêtiez enfin de courir après vos prospects ?",
     closingLead: "Une journée pour changer définitivement votre manière d'aborder la vente.",
     closing:
-      "Une journée avec Pierre Gaubil. Le 18 janvier ou le 23 février, à Paris. 249 €, plus le livre Sales Unlocked (26 €).",
+      "Une journée avec Pierre Gaubil. Le 18 janvier ou le 23 février, à Paris. 299 €, plus le livre Sales Unlocked (26 €).",
     cta: "Je réserve ma place",
     chooseDate: "Choisissez votre date",
     sessions: [
@@ -383,7 +386,7 @@ const CONTENT: Record<
       bookCta: "Acheter sur Amazon",
       bookConfirm: "J'ai acheté le livre Sales Unlocked",
       seminarStep: "2. Le séminaire",
-      seminarPrice: "249 €",
+      seminarPrice: "299 €",
       locked: "Confirmez l'achat du livre pour choisir votre date.",
     },
     guaranteeTitle: "Satisfait ou remboursé",
@@ -391,13 +394,13 @@ const CONTENT: Record<
       "Je crois tellement à ce séminaire que si vous n'êtes pas satisfait, je vous rembourse la journée.",
   },
   en: {
-    eyebrow: "Switch Masterclass",
+    eyebrow: "Masterclass · Turn sales conversations into buying decisions",
     title: ["Most salespeople are trying to sell.", "That's the problem."],
     lead: [
       "Your job isn't to convince someone to buy. It's to understand what makes them decide.",
       "One day to rethink everything you thought you knew about selling.",
     ],
-    meta: ["January 18 or February 23", "Paris", "8 hours", "€249"],
+    meta: ["January 18 or February 23", "Paris", "8 hours", "€299"],
   problemTitle: "You don't lose your deals when your prospects say no.",
   problemLead: [
   "You lose them long before. When you take their statements for decisions, their interest for intent, and your assumptions for facts.",
@@ -485,7 +488,7 @@ const CONTENT: Record<
     closingTitle: "What if you finally stopped chasing your prospects?",
     closingLead: "One day to permanently change the way you approach selling.",
     closing:
-      "A day with Pierre Gaubil. January 18 or February 23, in Paris. €249, plus the Sales Unlocked book (€26).",
+      "A day with Pierre Gaubil. January 18 or February 23, in Paris. €299, plus the Sales Unlocked book (€26).",
     cta: "Book my place",
     chooseDate: "Choose your date",
     sessions: [
@@ -501,7 +504,7 @@ const CONTENT: Record<
       bookCta: "Buy on Amazon",
       bookConfirm: "I've bought the Sales Unlocked book",
       seminarStep: "2. The seminar",
-      seminarPrice: "€249",
+      seminarPrice: "€299",
       locked: "Confirm you've bought the book to choose your date.",
     },
     guaranteeTitle: "Satisfied or refunded",
