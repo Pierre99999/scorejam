@@ -61,7 +61,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       "En une journée, vous diagnostiquez votre propre entreprise et vous repartez avec le maillon à réparer en premier.",
     ],
     meta: ["Date à venir", "Paris", "8 heures"],
-    price: "299 €, cahier de diagnostic fourni",
+    price: "299 €, livre Startup Unlocked inclus, remis le jour J",
     seats: (n) => `${n} places par session`,
     guaranteeShort: "Satisfait ou remboursé",
     author: {
@@ -194,14 +194,14 @@ const CONTENT: Record<Lang, MasterclassContent> = {
     testimonialsShowLess: "Réduire",
     trained: (n) => `${n} dirigeants formés`,
     practicalTitle: "Infos pratiques",
-    practicalLabels: { place: "Lieu", hours: "Horaires", lunch: "Déjeuner", group: "Groupe", book: "Fourni" },
+    practicalLabels: { place: "Lieu", hours: "Horaires", lunch: "Déjeuner", group: "Groupe", book: "Livre" },
     practicalValues: {
       defaultPlace: "Paris",
       hours: "9h – 17h",
       lunchIncluded: "Inclus",
       lunchNotIncluded: "Non inclus",
       group: (n) => `${n} participants maximum`,
-      book: "Le cahier de diagnostic",
+      book: "Startup Unlocked, remis sur place",
     },
     practicalExtra: [
       { label: "À apporter", value: "La liste de vos dix meilleurs clients, et l'origine de vos dix derniers." },
@@ -217,7 +217,8 @@ const CONTENT: Record<Lang, MasterclassContent> = {
     },
     closingTitle: "Et si vous arrêtiez de réparer au mauvais endroit ?",
     closingLead:
-      "Le cahier de diagnostic est fourni. À apporter : la liste de vos dix meilleurs clients, et l'origine de vos dix derniers.",
+      "Le livre Startup Unlocked vous est remis le jour J. À apporter : la liste de vos dix meilleurs clients, et l'origine de vos dix derniers.",
+    faqBookAnswer: "Oui. Le livre Startup Unlocked vous est remis le jour J.",
     closing: "Date à venir · Paris · 9h – 17h",
     cta: "Je réserve ma place",
     chooseDate: "Choisissez votre date",
@@ -242,7 +243,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       "In one day, you diagnose your own company and leave knowing which link to fix first.",
     ],
     meta: ["Date to be announced", "Paris", "8 hours"],
-    price: "€299, diagnostic workbook provided",
+    price: "€299, Startup Unlocked book included, handed to you on the day",
     seats: (n) => `${n} seats per session`,
     guaranteeShort: "Satisfied or refunded",
     author: {
@@ -374,14 +375,14 @@ const CONTENT: Record<Lang, MasterclassContent> = {
     testimonialsShowLess: "Show less",
     trained: (n) => `${n} leaders trained`,
     practicalTitle: "Practical details",
-    practicalLabels: { place: "Venue", hours: "Hours", lunch: "Lunch", group: "Group", book: "Provided" },
+    practicalLabels: { place: "Venue", hours: "Hours", lunch: "Lunch", group: "Group", book: "Book" },
     practicalValues: {
       defaultPlace: "Paris",
       hours: "9am – 5pm",
       lunchIncluded: "Included",
       lunchNotIncluded: "Not included",
       group: (n) => `${n} participants maximum`,
-      book: "The diagnostic workbook",
+      book: "Startup Unlocked, handed to you on site",
     },
     practicalExtra: [
       { label: "Bring", value: "The list of your ten best customers, and where your last ten came from." },
@@ -397,7 +398,8 @@ const CONTENT: Record<Lang, MasterclassContent> = {
     },
     closingTitle: "What if you stopped fixing in the wrong place?",
     closingLead:
-      "The diagnostic workbook is provided. Bring the list of your ten best customers, and where your last ten came from.",
+      "The Startup Unlocked book is handed to you on the day. Bring the list of your ten best customers, and where your last ten came from.",
+    faqBookAnswer: "Yes. The Startup Unlocked book is handed to you on the day.",
     closing: "Date to be announced · Paris · 9am – 5pm",
     cta: "Book my place",
     chooseDate: "Choose your date",
