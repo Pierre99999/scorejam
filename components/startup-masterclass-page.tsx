@@ -1,0 +1,440 @@
+"use client"
+
+import {
+  MasterclassPage,
+  type MasterclassConfig,
+  type MasterclassContent,
+  type MasterclassEditable,
+  type MasterclassSession,
+} from "@/components/masterclass-page"
+import { testimonials } from "@/lib/testimonials"
+import type { Lang, SeminarTestimonial } from "@/lib/seminar-testimonials"
+
+/* ==========================================================================
+ * Settings you can edit. Any value left as `null` is simply not shown.
+ * ========================================================================== */
+
+/**
+ * One Stripe payment link per date. While this list is empty, the booking
+ * button tells visitors the dates are coming and offers to notify them.
+ * Add each date's label in `sessions` below (FR and EN) when you add it here.
+ */
+const SESSIONS: MasterclassSession[] = []
+
+const SEATS_PER_SESSION: number | null = null
+
+const TRAINED_COUNT: number | null = null
+
+/**
+ * The day hasn't run yet, so these quotes come from Startup Unlocked alumni.
+ * Referenced by name; reorder or swap names freely.
+ */
+const FEATURED_TESTIMONIAL = "Loïc Lechelle"
+const LISTED_TESTIMONIALS = ["Philippe Masseau", "Jérôme Bourgeois", "Charles Pellé", "Arnaud Gazet"]
+
+const PRACTICAL: MasterclassConfig["practical"] = {
+  address: null,
+  lunchIncluded: null,
+}
+
+const EDITABLE: Record<Lang, MasterclassEditable> = {
+  fr: {
+    promise: null,
+    guaranteeCondition: null,
+    faq: { readBefore: null, changeDate: null, invoice: null },
+  },
+  en: {
+    promise: null,
+    guaranteeCondition: null,
+    faq: { readBefore: null, changeDate: null, invoice: null },
+  },
+}
+
+/* ========================================================================== */
+
+const CONTENT: Record<Lang, MasterclassContent> = {
+  fr: {
+    eyebrow: "Masterclass · Trouvez ce qui bloque vraiment votre entreprise",
+    title: ["Vous réparez là où ça fait mal.", "C'est le problème."],
+    lead: [
+      "Pas assez de clients, des prix négociés, une croissance qui plafonne : ce sont des symptômes. La cause est presque toujours plus haut dans la chaîne.",
+      "En une journée, vous diagnostiquez votre propre entreprise et vous repartez avec le maillon à réparer en premier.",
+    ],
+    meta: ["Date à venir", "Paris", "8 heures"],
+    price: "299 €, cahier de diagnostic fourni",
+    seats: (n) => `${n} places par session`,
+    guaranteeShort: "Satisfait ou remboursé",
+    author: {
+      name: "Pierre Gaubil",
+      credentials: [
+        "Auteur de Startup Unlocked et Sales Unlocked",
+        "300+ startups accompagnées",
+        "Entrepreneur, plusieurs exits",
+      ],
+    },
+    problemTitle: "Votre problème n'est pas celui que vous croyez.",
+    problemLead: [
+      "Vous manquez de clients, alors vous lancez une campagne. Vos prix sont discutés, alors vous accordez une remise. Les résultats ne suivent pas, alors vous recrutez un commercial. À chaque fois, vous traitez ce qui se voit. La vraie cause est ailleurs, plus haut.",
+      "Et vous payez pour ne pas la voir.",
+    ],
+    practiceTitle: "Trois convictions qui changent tout.",
+    questions: [
+      {
+        title: "Une entreprise est un système.",
+        body: "Chaque maillon dépend du précédent : pas de cible sans différence, pas de différence sans problème. Quand l'un casse, tout ce qui vient après coûte cher et ne tient pas.",
+      },
+      {
+        title: "Le symptôme n'est jamais la cause.",
+        body: "L'arbre perd ses feuilles, on l'arrose, il y avait trop d'eau sous les racines. Traiter ce qui se voit soulage un temps, puis le problème revient sous une autre forme.",
+      },
+      {
+        title: "« Je le pense » ne prouve rien.",
+        body: "Une intuition que le terrain n'a pas confirmée ne vaut pas une conviction validée. Une faiblesse avouée avec précision vaut plus qu'une force sans preuve.",
+      },
+    ],
+    outcomes: {
+      title: "Après une journée, vous ne regarderez plus votre entreprise de la même façon.",
+      items: [
+        "Vous savez quel maillon casse en premier : la valeur, la différence, la cible ou l'accès.",
+        "Vous distinguez ce que vous savez de ce que vous supposez.",
+        "Vous arrêtez de dépenser en aval d'un problème qui est en amont.",
+        "Vous dites pourquoi vous, en une phrase qu'aucun concurrent ne pourrait signer.",
+        "Vous repartez avec un plan à 30 jours : un chantier, trois actions, une mesure.",
+      ],
+      closing:
+        "Vous ne repartez pas avec un rapport d'audit. Vous repartez avec une façon de regarder votre entreprise.",
+    },
+    audience: {
+      title: "Pour qui ?",
+      groups: [
+        "Les fondateurs dont la croissance plafonne, sans qu'ils sachent dire pourquoi.",
+        "Les dirigeants de PME qui veulent savoir où mettre leur prochain euro et leur prochaine heure.",
+        "Les associés qui ne sont pas d'accord sur le problème à régler en premier.",
+      ],
+      warning:
+        "Cette journée n'est pas pour vous si vous cherchez une recette de croissance, ou la confirmation que tout va bien. Elle suppose aussi que vous ayez déjà des clients : on travaille à partir d'eux.",
+    },
+    blockers: {
+      title: "Votre entreprise plafonne. Apprenez à comprendre pourquoi.",
+      headers: ["Ce que vous apprenez", "Ce que ça règle"],
+      rows: [
+        [
+          "Formuler le problème que vous réglez, sans parler de votre produit",
+          "Un produit qu'il faut pousser, parce que personne ne l'attendait",
+        ],
+        ["Énoncer un point de vue", "Des clients qui vous comparent sur le prix"],
+        [
+          "Faire le portrait de votre client idéal, et dire qui vous refusez",
+          "Du temps commercial perdu sur des clients qui ne resteront pas",
+        ],
+        ["Écrire votre message avec les mots de vos clients", "Des campagnes qui ne convertissent pas"],
+        [
+          "Lire la chaîne dans l'ordre et vous arrêter au premier maillon cassé",
+          "Des efforts dispersés sur dix chantiers à la fois",
+        ],
+      ],
+    },
+    program: {
+      eyebrow: "Le programme",
+      title: "Quatre maillons, dans l'ordre.",
+      frequency:
+        "Chaque maillon suit le même déroulé : le principe, un cas réel suivi toute la journée, votre travail seul puis en binôme, et un volontaire diagnostiqué devant la salle. Pauses à 10h45 et 14h50, déjeuner de 12h30 à 13h45.",
+      hours: "9h – 17h",
+      parts: [
+        {
+          label: "Matin",
+          slots: [
+            {
+              time: "09h00",
+              title: "Ouverture",
+              detail: "Le symptôme et la cause, la règle de preuve.",
+              benefit: "Vous notez votre pronostic : le maillon que vous pensez cassé.",
+            },
+            {
+              time: "09h30",
+              title: "Maillon 1 · La valeur",
+              detail: "Réglez-vous un vrai problème ?",
+              benefit: "Vous formulez le problème et sa douleur, sans un mot sur votre produit.",
+            },
+            {
+              time: "11h00",
+              title: "Maillon 2 · La différence",
+              detail: "Comprend-on pourquoi vous ?",
+              benefit: "Vous écrivez votre point de vue en une phrase.",
+            },
+          ],
+        },
+        {
+          label: "Après-midi",
+          slots: [
+            {
+              time: "13h45",
+              title: "Maillon 3 · La cible",
+              detail: "Savez-vous pour qui ?",
+              benefit: "Vous faites le portrait de votre client idéal, et vous dites qui vous refusez.",
+            },
+            {
+              time: "15h05",
+              title: "Maillon 4 · L'accès",
+              detail: "Savez-vous les atteindre ?",
+              benefit: "Vous écrivez votre message, vous choisissez un canal et un objectif chiffré.",
+            },
+            {
+              time: "16h20",
+              title: "Votre diagnostic",
+              detail: "Dix questions, trois niveaux de preuve.",
+              benefit: "Vous trouvez votre premier maillon cassé et vous écrivez votre plan à 30 jours.",
+            },
+          ],
+        },
+      ],
+    },
+    testimonialsTitle: "Ils ont appliqué la méthode.",
+    testimonialsShowAll: "Voir tous les témoignages",
+    testimonialsShowLess: "Réduire",
+    trained: (n) => `${n} dirigeants formés`,
+    practicalTitle: "Infos pratiques",
+    practicalLabels: { place: "Lieu", hours: "Horaires", lunch: "Déjeuner", group: "Groupe", book: "Fourni" },
+    practicalValues: {
+      defaultPlace: "Paris",
+      hours: "9h – 17h",
+      lunchIncluded: "Inclus",
+      lunchNotIncluded: "Non inclus",
+      group: (n) => `${n} participants maximum`,
+      book: "Le cahier de diagnostic",
+    },
+    practicalExtra: [
+      { label: "À apporter", value: "La liste de vos dix meilleurs clients, et l'origine de vos dix derniers." },
+    ],
+    faqTitle: "Questions fréquentes",
+    faqQuestions: {
+      book: "Le livre est-il inclus ?",
+      readBefore: "Faut-il avoir lu le livre avant ?",
+      changeDate: "Puis-je changer de date ?",
+      guarantee: "Comment fonctionne la garantie ?",
+      invoice: "Recevrai-je une facture ?",
+      notFor: "Pour qui ce n'est pas fait ?",
+    },
+    closingTitle: "Et si vous arrêtiez de réparer au mauvais endroit ?",
+    closingLead:
+      "Le cahier de diagnostic est fourni. À apporter : la liste de vos dix meilleurs clients, et l'origine de vos dix derniers.",
+    closing: "Date à venir · Paris · 9h – 17h",
+    cta: "Je réserve ma place",
+    chooseDate: "Choisissez votre date",
+    soldOut: "Complet",
+    sessions: {},
+    noSessions: {
+      title: "Dates à venir",
+      detail: "La première session sera annoncée prochainement. Écrivez-nous pour être prévenu en priorité.",
+      cta: "Être prévenu de la date",
+      href: "/contact",
+    },
+    newTab: "ouvre un nouvel onglet",
+    guaranteeTitle: "Satisfait ou remboursé",
+    guarantee:
+      "Si, à la fin de la journée, vous n'avez rien appris sur votre entreprise, je vous rembourse. Sans discussion.",
+  },
+  en: {
+    eyebrow: "Masterclass · Find what's really holding your company back",
+    title: ["You fix where it hurts.", "That's the problem."],
+    lead: [
+      "Not enough customers, prices under pressure, growth that plateaus: these are symptoms. The cause is almost always further up the chain.",
+      "In one day, you diagnose your own company and leave knowing which link to fix first.",
+    ],
+    meta: ["Date to be announced", "Paris", "8 hours"],
+    price: "€299, diagnostic workbook provided",
+    seats: (n) => `${n} seats per session`,
+    guaranteeShort: "Satisfied or refunded",
+    author: {
+      name: "Pierre Gaubil",
+      credentials: [
+        "Author of Startup Unlocked and Sales Unlocked",
+        "300+ startups advised",
+        "Entrepreneur, several exits",
+      ],
+    },
+    problemTitle: "Your problem isn't the one you think it is.",
+    problemLead: [
+      "You're short on customers, so you launch a campaign. Your prices get challenged, so you offer a discount. Results don't follow, so you hire a salesperson. Each time, you treat what you can see. The real cause is elsewhere, further up.",
+      "And you're paying not to see it.",
+    ],
+    practiceTitle: "Three convictions that change everything.",
+    questions: [
+      {
+        title: "A company is a system.",
+        body: "Each link depends on the one before: no target without a difference, no difference without a problem. When one breaks, everything after it costs a lot and doesn't hold.",
+      },
+      {
+        title: "The symptom is never the cause.",
+        body: "The tree loses its leaves, so you water it, when there was already too much water at the roots. Treating what you see brings relief for a while, then the problem comes back in another form.",
+      },
+      {
+        title: "“I think so” proves nothing.",
+        body: "An intuition the field hasn't confirmed is not a validated conviction. A weakness admitted precisely is worth more than a strength without proof.",
+      },
+    ],
+    outcomes: {
+      title: "After one day, you won't look at your company the same way.",
+      items: [
+        "You know which link breaks first: value, difference, target or access.",
+        "You can tell what you know from what you assume.",
+        "You stop spending downstream of a problem that sits upstream.",
+        "You say why you, in one sentence no competitor could sign.",
+        "You leave with a 30-day plan: one project, three actions, one measure.",
+      ],
+      closing: "You don't leave with an audit report. You leave with a way of looking at your company.",
+    },
+    audience: {
+      title: "Who should attend?",
+      groups: [
+        "Founders whose growth has plateaued, without being able to say why.",
+        "SME leaders who want to know where to put their next euro and their next hour.",
+        "Co-founders who disagree on which problem to fix first.",
+      ],
+      warning:
+        "This day isn't for you if you're looking for a growth recipe, or for confirmation that everything is fine. It also assumes you already have customers: we work from them.",
+    },
+    blockers: {
+      title: "Your company has plateaued. Learn to understand why.",
+      headers: ["What you learn", "What it fixes"],
+      rows: [
+        [
+          "State the problem you solve, without talking about your product",
+          "A product you have to push, because nobody was waiting for it",
+        ],
+        ["Express a point of view", "Customers who compare you on price"],
+        [
+          "Portray your ideal customer, and say who you turn down",
+          "Sales time lost on customers who won't stay",
+        ],
+        ["Write your message in your customers' words", "Campaigns that don't convert"],
+        [
+          "Read the chain in order and stop at the first broken link",
+          "Effort scattered across ten projects at once",
+        ],
+      ],
+    },
+    program: {
+      eyebrow: "The programme",
+      title: "Four links, in order.",
+      frequency:
+        "Each link follows the same flow: the principle, a real case followed all day, your own work then in pairs, and a volunteer diagnosed in front of the room. Breaks at 10:45 and 14:50, lunch from 12:30 to 13:45.",
+      hours: "9am – 5pm",
+      parts: [
+        {
+          label: "Morning",
+          slots: [
+            {
+              time: "9:00",
+              title: "Opening",
+              detail: "Symptom and cause, the rule of proof.",
+              benefit: "You write down your prognosis: the link you think is broken.",
+            },
+            {
+              time: "9:30",
+              title: "Link 1 · Value",
+              detail: "Do you solve a real problem?",
+              benefit: "You state the problem and its pain, without a word about your product.",
+            },
+            {
+              time: "11:00",
+              title: "Link 2 · Difference",
+              detail: "Do people understand why you?",
+              benefit: "You write your point of view in one sentence.",
+            },
+          ],
+        },
+        {
+          label: "Afternoon",
+          slots: [
+            {
+              time: "13:45",
+              title: "Link 3 · Target",
+              detail: "Do you know who it's for?",
+              benefit: "You portray your ideal customer, and say who you turn down.",
+            },
+            {
+              time: "15:05",
+              title: "Link 4 · Access",
+              detail: "Do you know how to reach them?",
+              benefit: "You write your message, pick a channel and a numeric goal.",
+            },
+            {
+              time: "16:20",
+              title: "Your diagnosis",
+              detail: "Ten questions, three levels of proof.",
+              benefit: "You find your first broken link and write your 30-day plan.",
+            },
+          ],
+        },
+      ],
+    },
+    testimonialsTitle: "They applied the method.",
+    testimonialsShowAll: "See all testimonials",
+    testimonialsShowLess: "Show less",
+    trained: (n) => `${n} leaders trained`,
+    practicalTitle: "Practical details",
+    practicalLabels: { place: "Venue", hours: "Hours", lunch: "Lunch", group: "Group", book: "Provided" },
+    practicalValues: {
+      defaultPlace: "Paris",
+      hours: "9am – 5pm",
+      lunchIncluded: "Included",
+      lunchNotIncluded: "Not included",
+      group: (n) => `${n} participants maximum`,
+      book: "The diagnostic workbook",
+    },
+    practicalExtra: [
+      { label: "Bring", value: "The list of your ten best customers, and where your last ten came from." },
+    ],
+    faqTitle: "Frequently asked questions",
+    faqQuestions: {
+      book: "Is the book included?",
+      readBefore: "Do I need to read the book beforehand?",
+      changeDate: "Can I change my date?",
+      guarantee: "How does the guarantee work?",
+      invoice: "Will I receive an invoice?",
+      notFor: "Who is this not for?",
+    },
+    closingTitle: "What if you stopped fixing in the wrong place?",
+    closingLead:
+      "The diagnostic workbook is provided. Bring the list of your ten best customers, and where your last ten came from.",
+    closing: "Date to be announced · Paris · 9am – 5pm",
+    cta: "Book my place",
+    chooseDate: "Choose your date",
+    soldOut: "Sold out",
+    sessions: {},
+    noSessions: {
+      title: "Dates to be announced",
+      detail: "The first session will be announced soon. Write to us to be notified first.",
+      cta: "Notify me of the date",
+      href: "/contact",
+    },
+    newTab: "opens a new tab",
+    guaranteeTitle: "Satisfied or refunded",
+    guarantee: "If, at the end of the day, you haven't learned anything about your company, I'll refund you. No questions asked.",
+  },
+}
+
+function toSeminarTestimonial(name: string): SeminarTestimonial | undefined {
+  const match = testimonials.find((t) => t.method === "startup" && t.name === name)
+  return match ? { name: match.name, role: match.role, company: match.company, quote: match.text } : undefined
+}
+
+const isDefined = (item: SeminarTestimonial | undefined): item is SeminarTestimonial => Boolean(item)
+
+const STARTUP_MASTERCLASS: MasterclassConfig = {
+  id: "startup-unlocked",
+  sessions: SESSIONS,
+  seatsPerSession: SEATS_PER_SESSION,
+  trainedCount: TRAINED_COUNT,
+  practical: PRACTICAL,
+  editable: EDITABLE,
+  content: CONTENT,
+  featured: toSeminarTestimonial(FEATURED_TESTIMONIAL),
+  testimonials: LISTED_TESTIMONIALS.map(toSeminarTestimonial).filter(isDefined),
+  testimonialsHref: "/testimonials",
+}
+
+export function StartupMasterclassPage() {
+  return <MasterclassPage config={STARTUP_MASTERCLASS} />
+}
