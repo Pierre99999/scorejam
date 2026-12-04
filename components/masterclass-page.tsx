@@ -89,9 +89,46 @@ export type MasterclassEditable = {
   faq: { readBefore: string | null; changeDate: string | null; invoice: string | null }
 }
 
+/**
+ * Each masterclass wears the colours of its book cover:
+ * Sales Unlocked is orange with navy type, Startup Unlocked is navy with orange type.
+ */
+const PALETTES = {
+  sales: {
+    band: "bg-orange text-navy-deep",
+    text: "text-navy-deep",
+    strong: "text-navy-deep/85",
+    muted: "text-navy-deep/80",
+    soft: "text-navy-deep/70",
+    faint: "text-navy-deep/40",
+    highlight: "text-white",
+    rule: "border-navy-deep",
+    ruleSoft: "border-navy-deep/20",
+    bigRule: "border-white/80",
+    cta: "navy",
+    notes: "dark",
+  },
+  startup: {
+    band: "bg-navy text-white",
+    text: "text-white",
+    strong: "text-white/85",
+    muted: "text-white/80",
+    soft: "text-white/70",
+    faint: "text-white/40",
+    highlight: "text-orange",
+    rule: "border-orange",
+    ruleSoft: "border-white/20",
+    bigRule: "border-orange/80",
+    cta: "orange",
+    notes: "light",
+  },
+} as const
+
 export type MasterclassConfig = {
   /** Sent with analytics events to tell the masterclasses apart. */
   id: string
+  /** Cover colours to use for the hero and programme bands. Defaults to `sales`. */
+  palette?: keyof typeof PALETTES
   sessions: MasterclassSession[]
   seatsPerSession: number | null
   trainedCount: number | null
@@ -401,6 +438,8 @@ export function MasterclassPage({ config }: { config: MasterclassConfig }) {
     { id: "not-for", q: t.faqQuestions.notFor, a: t.audience.warning },
   ].filter((item): item is { id: string; q: string; a: string } => Boolean(item.a))
 
+  const p = PALETTES[config.palette ?? "sales"]
+
   return (
     <div className="min-h-screen bg-paper">
       <Analytics />
@@ -408,32 +447,32 @@ export function MasterclassPage({ config }: { config: MasterclassConfig }) {
 
       <main>
         {/* ---------- Hero: promise, author, single action ---------- */}
-        <section ref={heroRef} className="border-b border-line bg-orange px-6 py-16 text-navy-deep md:px-10 md:py-24">
+        <section ref={heroRef} className={`border-b border-line px-6 py-16 md:px-10 md:py-24 ${p.band}`}>
           <div className="mx-auto grid max-w-[1100px] gap-12 md:grid-cols-[minmax(0,1fr)_260px] md:items-start lg:gap-16">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-navy-deep/70">{t.eyebrow}</p>
+              <p className={`text-xs font-semibold uppercase tracking-[0.2em] ${p.soft}`}>{t.eyebrow}</p>
               <h1 className="mt-6 font-serif text-4xl font-normal leading-[1.05] md:text-5xl lg:text-6xl">
                 {t.title.map((line, i) => (
-                  <span key={line} className={`block text-balance ${i === t.title.length - 1 ? "text-white" : ""}`}>
+                  <span key={line} className={`block text-balance ${i === t.title.length - 1 ? p.highlight : ""}`}>
                     {line}
                   </span>
                 ))}
               </h1>
-              <div className="mt-8 flex max-w-[640px] flex-col gap-4 text-lg leading-relaxed text-navy-deep md:text-xl">
-                {t.lead.map((p) => (
-                  <p key={p} className="text-pretty">
-                    {p}
+              <div className={`mt-8 flex max-w-[640px] flex-col gap-4 text-lg leading-relaxed md:text-xl ${p.text}`}>
+                {t.lead.map((para) => (
+                  <p key={para} className="text-pretty">
+                    {para}
                   </p>
                 ))}
                 {editable.promise ? (
-                  <p className="text-pretty border-l-4 border-navy-deep pl-4 font-semibold">{editable.promise}</p>
+                  <p className={`text-pretty border-l-4 pl-4 font-semibold ${p.rule}`}>{editable.promise}</p>
                 ) : null}
               </div>
-              <ul className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium uppercase tracking-[0.12em] text-navy-deep/80">
+              <ul className={`mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-medium uppercase tracking-[0.12em] ${p.muted}`}>
                 {t.meta.map((item, i) => (
                   <li key={item} className="flex items-center gap-4">
                     {i > 0 && (
-                      <span aria-hidden="true" className="text-navy-deep/40">
+                      <span aria-hidden="true" className={p.faint}>
                         ·
                       </span>
                     )}
@@ -442,9 +481,9 @@ export function MasterclassPage({ config }: { config: MasterclassConfig }) {
                 ))}
               </ul>
               <div className="mt-8 flex flex-col gap-4">
-                <p className="text-pretty text-base font-semibold text-navy-deep md:text-lg">{t.price}</p>
-                <ReserveButton t={t} config={config} location="hero" />
-                <CtaNotes t={t} seats={seatsPerSession} />
+                <p className={`text-pretty text-base font-semibold md:text-lg ${p.text}`}>{t.price}</p>
+                <ReserveButton t={t} config={config} location="hero" tone={p.cta} />
+                <CtaNotes t={t} seats={seatsPerSession} tone={p.notes} />
               </div>
             </div>
 
@@ -458,10 +497,10 @@ export function MasterclassPage({ config }: { config: MasterclassConfig }) {
                 className="aspect-[4/5] w-full max-w-[260px] rounded-2xl object-cover shadow-md"
               />
               <figcaption className="flex flex-col gap-2">
-                <span className="font-serif text-xl text-navy-deep">{t.author.name}</span>
-                <ul className="flex flex-col gap-1.5 text-sm leading-relaxed text-navy-deep/85">
+                <span className={`font-serif text-xl ${p.text}`}>{t.author.name}</span>
+                <ul className={`flex flex-col gap-1.5 text-sm leading-relaxed ${p.strong}`}>
                   {t.author.credentials.map((line) => (
-                    <li key={line} className="border-t border-navy-deep/20 pt-1.5">
+                    <li key={line} className={`border-t pt-1.5 ${p.ruleSoft}`}>
                       {line}
                     </li>
                   ))}
@@ -662,47 +701,47 @@ export function MasterclassPage({ config }: { config: MasterclassConfig }) {
         {/* ---------- Programme of the day ---------- */}
         <section
           aria-labelledby="seminar-program"
-          className="border-b border-line bg-orange px-6 py-20 text-navy-deep md:px-10 md:py-28"
+          className={`border-b border-line px-6 py-20 md:px-10 md:py-28 ${p.band}`}
         >
           <div className="mx-auto max-w-[900px]">
-            <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b-2 border-white/80 pb-6">
-              <p className="font-serif text-6xl font-semibold uppercase leading-none tracking-tight text-white md:text-8xl">
+            <div className={`flex flex-wrap items-end justify-between gap-x-8 gap-y-3 border-b-2 pb-6 ${p.bigRule}`}>
+              <p className={`font-serif text-6xl font-semibold uppercase leading-none tracking-tight md:text-8xl ${p.highlight}`}>
                 {t.program.eyebrow}
               </p>
-              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-navy-deep md:text-base">
+              <p className={`text-sm font-semibold uppercase tracking-[0.2em] md:text-base ${p.text}`}>
                 {t.program.hours}
               </p>
             </div>
             <h2
               id="seminar-program"
-              className="mt-10 text-balance font-serif text-4xl font-normal leading-tight text-navy-deep md:text-5xl"
+              className={`mt-10 text-balance font-serif text-4xl font-normal leading-tight md:text-5xl ${p.text}`}
             >
               {t.program.title}
             </h2>
             {t.program.lead ? (
-              <p className="mt-5 max-w-[720px] text-pretty text-lg leading-relaxed text-navy-deep/85 md:text-xl">
+              <p className={`mt-5 max-w-[720px] text-pretty text-lg leading-relaxed md:text-xl ${p.strong}`}>
                 {t.program.lead}
               </p>
             ) : null}
             <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-10">
               {t.program.parts.map((part) => (
                 <div key={part.label}>
-                  <h3 className="border-b-2 border-navy-deep pb-3 text-xs font-semibold uppercase tracking-[0.16em] text-navy-deep md:text-sm">
+                  <h3 className={`border-b-2 pb-3 text-xs font-semibold uppercase tracking-[0.16em] md:text-sm ${p.rule} ${p.text}`}>
                     {part.label}
                   </h3>
                   <ol className="flex flex-col">
                     {part.slots.map((slot) => (
-                      <li key={slot.time} className="flex items-baseline gap-5 border-b border-navy-deep/20 py-4">
-                        <time className="w-12 shrink-0 font-mono text-sm font-bold text-navy-deep">{slot.time}</time>
+                      <li key={slot.time} className={`flex items-baseline gap-5 border-b py-4 ${p.ruleSoft}`}>
+                        <time className={`w-12 shrink-0 font-mono text-sm font-bold ${p.text}`}>{slot.time}</time>
                         <div className="flex flex-col gap-1">
-                          <span className="text-pretty font-serif text-lg leading-snug text-navy-deep md:text-xl">
+                          <span className={`text-pretty font-serif text-lg leading-snug md:text-xl ${p.text}`}>
                             {slot.title}
                           </span>
-                          <span className="text-pretty text-base leading-relaxed text-navy-deep/80">
+                          <span className={`text-pretty text-base leading-relaxed ${p.muted}`}>
                             {slot.detail}
                           </span>
                           {slot.benefit ? (
-                            <span className="text-pretty text-sm font-semibold leading-relaxed text-white">
+                            <span className={`text-pretty text-sm font-semibold leading-relaxed ${p.highlight}`}>
                               {`→ ${slot.benefit}`}
                             </span>
                           ) : null}
@@ -713,7 +752,7 @@ export function MasterclassPage({ config }: { config: MasterclassConfig }) {
                 </div>
               ))}
             </div>
-            <p className="mt-12 text-pretty border-l-4 border-navy-deep pl-4 text-lg font-semibold leading-relaxed text-navy-deep md:text-xl">
+            <p className={`mt-12 text-pretty border-l-4 pl-4 text-lg font-semibold leading-relaxed md:text-xl ${p.rule} ${p.text}`}>
               {t.program.frequency}
             </p>
           </div>

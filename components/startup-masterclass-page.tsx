@@ -424,6 +424,7 @@ const isDefined = (item: SeminarTestimonial | undefined): item is SeminarTestimo
 
 const STARTUP_MASTERCLASS: MasterclassConfig = {
   id: "startup-unlocked",
+  palette: "startup",
   sessions: SESSIONS,
   seatsPerSession: SEATS_PER_SESSION,
   trainedCount: TRAINED_COUNT,
