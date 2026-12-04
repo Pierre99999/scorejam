@@ -9,11 +9,43 @@ import { useLanguage } from "@/lib/language-context"
 import { translations } from "@/lib/translations"
 import { links } from "@/lib/site-content"
 
-export function SiteHeader() {
+/** `minimal` keeps only the logo and the language switch, for single-action landing pages. */
+export function SiteHeader({ variant = "default" }: { variant?: "default" | "minimal" } = {}) {
   const [open, setOpen] = useState(false)
   const { language, setLanguage } = useLanguage()
   const pathname = usePathname()
   const t = translations[language].nav
+
+  if (variant === "minimal") {
+    return (
+      <header className="sticky top-0 z-50 w-full border-b border-line bg-paper/80 px-6 py-4 backdrop-blur supports-[backdrop-filter]:bg-paper/60 md:px-10">
+        <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-4">
+          <Link
+            href="/"
+            className="flex flex-none items-center gap-2.5 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2"
+            aria-label="34 Elements — go to homepage"
+          >
+            <Image
+              src="/images/34elements-logo.png"
+              alt=""
+              width={512}
+              height={512}
+              priority
+              className="h-9 w-9 flex-none rounded-lg"
+            />
+            <span className="text-base font-bold tracking-tight text-navy">34 Elements</span>
+          </Link>
+          <button
+            className="inline-flex rounded-full border border-line px-3 py-1.5 text-xs font-semibold text-navy transition-colors hover:bg-navy hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2"
+            onClick={() => setLanguage(language === "en" ? "fr" : "en")}
+            aria-label={language === "en" ? "Passer en français" : "Switch to English"}
+          >
+            {language === "en" ? "FR" : "EN"}
+          </button>
+        </div>
+      </header>
+    )
+  }
 
   // Close on Escape
   useEffect(() => {
