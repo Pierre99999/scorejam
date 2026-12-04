@@ -147,7 +147,7 @@ export const methods: Record<MethodKey, Method> = {
     masterclass: {
       title: { en: "How to diagnose your company", fr: "Comment diagnostiquer votre entreprise" },
       price: { en: "€299", fr: "299 €" },
-      href: null,
+      href: "/startup-unlocked/masterclass",
     },
     guided: {
       moduleCount: 10,
