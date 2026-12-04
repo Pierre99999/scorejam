@@ -136,4 +136,13 @@ export const TESTIMONIALS: SeminarTestimonial[] = [
   en: "A huge thank you, Pierre! Spending a day alongside you, a professional who clearly loves what he does and does it well, is energizing and inspiring. Being entrusted with putting your methodology into practice, the fruit of your passion, your reading and your decades of experience, is a privilege! And it doesn't stop there, because Pierre's goal is to transform how his audience approaches one of the most underestimated challenges of entrepreneurship: selling. It's all laid out in detail in his book (Sales Unlocked). It's obvious: this kind of day is a must! A pleasant day, high-quality teaching that's immediately actionable. The icing on the cake: it's all backed by a fast, practical AI tool. Hats off!",
   },
   },
+  {
+  name: "Nash",
+  role: "CEO",
+  company: "AI x Leaders",
+  quote: {
+  fr: "Il faut être prêt à s’entendre dire des choses peu agréables, comprendre vite que l’on oublie de se connaître soi-même, reprendre contact avec les véritables point de focus que la vente implique et puis il faut se laisser porter par Pierre qui, comme d’habitude, entre franc-parler, bon sens paysan et méthodologie d’une précision chirurgicale, parvient à donner la fibre commerciale à un scientifique engoncé dans son produit, à faire prendre conscience à un très bon vendeur qu’il réussit moyennement uniquement grâce à ses acquis et qu’il pourrait aller beaucoup plus loin, ou à ouvrir les yeux de ceux qui pensent comme moi que la vente n’est pas pour eux et à les armer des bons outils pour faire exploser leur CA !",
+  en: "You have to be ready to hear some uncomfortable things, to realize quickly that we forget to know ourselves, to reconnect with the real points of focus that selling involves, and then to let yourself be carried by Pierre who, as usual, with his straight talk, down-to-earth common sense and surgically precise methodology, manages to give sales instinct to a scientist wrapped up in his product, to make a very good salesperson realize he is only moderately successful on the strength of what he already knows and could go much further, or to open the eyes of those who, like me, think sales isn't for them, and arm them with the right tools to make their revenue explode!",
+  },
+  },
 ]
