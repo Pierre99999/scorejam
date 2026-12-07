@@ -129,16 +129,16 @@ export function HomePage() {
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
                 href="/startup-unlocked"
-                className="inline-flex items-center gap-2 rounded-full bg-orange px-6 py-3 font-semibold text-navy-deep transition-colors hover:bg-orange/90"
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
               >
                 {t.hero.ctaStartup}
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
               <Link
                 href="/sales-unlocked"
-                className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
+                className="inline-flex items-center gap-2 rounded-full bg-orange px-6 py-3 font-semibold text-navy-deep transition-colors hover:bg-orange/90"
               >
                 {t.hero.ctaSales}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </div>
           </div>

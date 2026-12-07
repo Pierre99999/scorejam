@@ -106,12 +106,21 @@ export function MethodPage({ method }: { method: MethodKey }) {
                   </Link>
                 </>
               ) : (
-                <a
-                  href="#method"
-                  className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 font-semibold transition-colors ${th.onSurfaceBorder} ${th.onSurface} ${th.onSurfaceHover}`}
-                >
-                  {t.ctaMethod}
-                </a>
+                <>
+                  <a
+                    href="#method"
+                    className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 font-semibold transition-colors ${th.onSurfaceBorder} ${th.onSurface} ${th.onSurfaceHover}`}
+                  >
+                    {t.ctaMethod}
+                  </a>
+                  <Link
+                    href="/startup-unlocked/masterclass"
+                    className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 font-semibold transition-colors ${th.onSurfaceBorder} ${th.onSurface} ${th.onSurfaceHover}`}
+                  >
+                    Masterclass
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </>
               )}
             </div>
 
