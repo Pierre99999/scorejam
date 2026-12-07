@@ -102,12 +102,12 @@ export function HomePage() {
         <span className="text-pretty">
           {language === "fr" ? (
             <>
-              Prochaine session du séminaire Sales Unlocked : <strong className="font-bold">le 21 janvier</strong>.
+              Prochaine session du séminaire Sales Unlocked : <strong className="font-bold">le 18 janvier</strong>.
               Inscrivez-vous
             </>
           ) : (
             <>
-              Next Sales Unlocked seminar: <strong className="font-bold">January 21</strong>. Register now
+              Next Sales Unlocked seminar: <strong className="font-bold">January 18</strong>. Register now
             </>
           )}
         </span>
