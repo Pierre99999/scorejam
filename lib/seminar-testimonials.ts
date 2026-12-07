@@ -154,4 +154,13 @@ export const TESTIMONIALS: SeminarTestimonial[] = [
   en: "It was a pleasure to take part and have our reflexes and methods gently shaken up :-) The most interesting part is combining sales and strategic positioning, which calls for real work. Immediate application, with results to show for it. Excellent!",
   },
   },
+  {
+  name: "Bastien Vial-Collet",
+  role: "CEO",
+  company: "Omeon",
+  quote: {
+  fr: "Excellente Masterclass Sales Unlocked de Pierre hier. Pierre, avec une approche pragmatique et débarrassée de tout a priori, nous aide à voir la vente sous un angle nouveau. Merci !",
+  en: "Excellent Sales Unlocked Masterclass with Pierre yesterday. With a pragmatic approach free of any preconceptions, Pierre helps us see selling from a new angle. Thank you!",
+  },
+  },
 ]
