@@ -15,11 +15,17 @@ import type { Lang, SeminarTestimonial } from "@/lib/seminar-testimonials"
  * ========================================================================== */
 
 /**
- * One Stripe payment link per date. While this list is empty, the booking
- * button tells visitors the dates are coming and offers to notify them.
+ * One Stripe payment link per date (must charge 299 €, book included).
  * Add each date's label in `sessions` below (FR and EN) when you add it here.
+ * If this list is empty, the booking button offers to notify visitors instead.
  */
-const SESSIONS: MasterclassSession[] = []
+const SESSIONS: MasterclassSession[] = [
+  {
+    id: "2027-01-21",
+    paymentUrl: "https://buy.stripe.com/cNiaEX7h07fz3dyee40co02?client_reference_id=startup-masterclass-2027-01-21",
+    soldOut: false,
+  },
+]
 
 const SEATS_PER_SESSION: number | null = null
 
@@ -226,7 +232,9 @@ const CONTENT: Record<Lang, MasterclassContent> = {
     cta: "Je réserve ma place",
     chooseDate: "Choisissez votre date",
     soldOut: "Complet",
-    sessions: {},
+    sessions: {
+      "2027-01-21": { label: "Jeudi 21 janvier 2027", detail: "Paris · 9h – 17h" },
+    },
     noSessions: {
       title: "Jeudi 21 janvier 2027",
       detail: "Paris · 9h – 17h. Les inscriptions ouvrent très bientôt. Écrivez-nous pour être prévenu en priorité.",
@@ -407,7 +415,9 @@ const CONTENT: Record<Lang, MasterclassContent> = {
     cta: "Book my place",
     chooseDate: "Choose your date",
     soldOut: "Sold out",
-    sessions: {},
+    sessions: {
+      "2027-01-21": { label: "Thursday, January 21, 2027", detail: "Paris · 9am – 5pm" },
+    },
     noSessions: {
       title: "Thursday, January 21, 2027",
       detail: "Paris · 9am – 5pm. Registration opens very soon. Write to us to be notified first.",
