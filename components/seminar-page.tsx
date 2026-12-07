@@ -14,8 +14,8 @@ import { TESTIMONIALS, type Lang } from "@/lib/seminar-testimonials"
  */
 const SESSIONS: MasterclassSession[] = [
   {
-    id: "2027-01-18",
-    paymentUrl: "https://buy.stripe.com/6oU4gzcBkczT8xSgmc0co01?client_reference_id=masterclass-2027-01-18",
+    id: "2027-01-21",
+    paymentUrl: "https://buy.stripe.com/6oU4gzcBkczT8xSgmc0co01?client_reference_id=masterclass-2027-01-21",
     soldOut: false,
   },
   {
@@ -62,7 +62,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       "Votre travail n'est pas de convaincre quelqu'un d'acheter. C'est de comprendre ce qui le fait décider.",
       "Une journée pour repenser tout ce que vous pensiez savoir sur la vente.",
     ],
-    meta: ["18 janvier ou 23 février 2027", "Paris", "8 heures"],
+    meta: ["21 janvier ou 23 février 2027", "Paris", "8 heures"],
     price: "299 €, livre Sales Unlocked inclus, remis le jour J",
     seats: (n: number) => `${n} places par session`,
     guaranteeShort: "Satisfait ou remboursé",
@@ -201,12 +201,12 @@ const CONTENT: Record<Lang, MasterclassContent> = {
     faqBookAnswer: "Oui. Le livre Sales Unlocked vous est remis le jour J.",
     closingTitle: "Et si vous arrêtiez enfin de courir après vos prospects ?",
     closingLead: "Une journée pour changer définitivement votre manière d'aborder la vente.",
-    closing: "Une journée avec Pierre Gaubil. Le 18 janvier ou le 23 février 2027, à Paris.",
+    closing: "Une journée avec Pierre Gaubil. Le 21 janvier ou le 23 février 2027, à Paris.",
     cta: "Je réserve ma place",
     chooseDate: "Choisissez votre date",
     soldOut: "Complet",
     sessions: {
-      "2027-01-18": { label: "Lundi 18 janvier 2027", detail: "Paris · 9h – 17h" },
+      "2027-01-21": { label: "Jeudi 21 janvier 2027", detail: "Paris · 9h – 17h" },
       "2027-02-23": { label: "Mardi 23 février 2027", detail: "Paris · 9h – 17h" },
     } as Record<string, { label: string; detail: string }>,
     newTab: "ouvre un nouvel onglet",
@@ -220,7 +220,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       "Your job isn't to convince someone to buy. It's to understand what makes them decide.",
       "One day to rethink everything you thought you knew about selling.",
     ],
-    meta: ["January 18 or February 23, 2027", "Paris", "8 hours"],
+    meta: ["January 21 or February 23, 2027", "Paris", "8 hours"],
     price: "€299, Sales Unlocked book included, handed to you on the day",
     seats: (n: number) => `${n} seats per session`,
     guaranteeShort: "Satisfied or refunded",
@@ -359,12 +359,12 @@ const CONTENT: Record<Lang, MasterclassContent> = {
     faqBookAnswer: "Yes. The Sales Unlocked book is handed to you on the day.",
     closingTitle: "What if you finally stopped chasing your prospects?",
     closingLead: "One day to permanently change the way you approach selling.",
-    closing: "A day with Pierre Gaubil. January 18 or February 23, 2027, in Paris.",
+    closing: "A day with Pierre Gaubil. January 21 or February 23, 2027, in Paris.",
     cta: "Book my place",
     chooseDate: "Choose your date",
     soldOut: "Sold out",
     sessions: {
-      "2027-01-18": { label: "Monday, January 18, 2027", detail: "Paris · 9am – 5pm" },
+      "2027-01-21": { label: "Thursday, January 21, 2027", detail: "Paris · 9am – 5pm" },
       "2027-02-23": { label: "Tuesday, February 23, 2027", detail: "Paris · 9am – 5pm" },
     } as Record<string, { label: string; detail: string }>,
     newTab: "opens a new tab",
