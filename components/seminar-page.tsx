@@ -26,7 +26,7 @@ const SESSIONS: MasterclassSession[] = [
 ]
 
 /** Seats per session, e.g. 12. */
-const SEATS_PER_SESSION: number | null = null
+const SEATS_PER_SESSION: number | null = 10
 
 /** Number of salespeople and leaders trained so far, e.g. 400. */
 const TRAINED_COUNT: number | null = null
