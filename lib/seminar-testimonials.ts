@@ -163,4 +163,13 @@ export const TESTIMONIALS: SeminarTestimonial[] = [
   en: "Excellent Sales Unlocked Masterclass with Pierre yesterday. With a pragmatic approach free of any preconceptions, Pierre helps us see selling from a new angle. Thank you!",
   },
   },
-]
+  {
+  name: "Laura Terriou",
+  role: "CEO",
+  company: "Formula",
+  quote: {
+  fr: "Hier j'ai fait la formation, et aujourd'hui j'ai travaillé différemment : normalement 1 500 €/mois de contrat signé ce matin. Un grand merci Pierre !",
+  en: "Yesterday I took the training, and today I worked differently: a €1,500/month contract should be signed this morning. A big thank you, Pierre!",
+  },
+  },
+  ]
