@@ -27,7 +27,7 @@ const SESSIONS: MasterclassSession[] = [
   },
 ]
 
-const SEATS_PER_SESSION: number | null = null
+const SEATS_PER_SESSION: number | null = 10
 
 const TRAINED_COUNT: number | null = null
 
