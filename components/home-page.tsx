@@ -102,12 +102,12 @@ export function HomePage() {
         <span className="text-pretty">
           {language === "fr" ? (
             <>
-              Prochaine session du séminaire Décision : <strong className="font-bold">le 18 janvier</strong>.
+              Prochaine session du séminaire vente : <strong className="font-bold">le 18 janvier</strong>.
               Inscrivez-vous
             </>
           ) : (
             <>
-              Next Decision seminar: <strong className="font-bold">January 18</strong>. Register now
+              Next sales seminar: <strong className="font-bold">January 18</strong>. Register now
             </>
           )}
         </span>
@@ -120,12 +120,12 @@ export function HomePage() {
         <span className="text-pretty">
           {language === "fr" ? (
             <>
-              Prochaine session du séminaire Diagnostic :{" "}
+              Prochaine session du séminaire stratégie :{" "}
               <strong className="font-bold text-orange">le 21 janvier</strong>. Inscrivez-vous
             </>
           ) : (
             <>
-              Next Diagnostic seminar: <strong className="font-bold text-orange">January 21</strong>. Register
+              Next strategy seminar: <strong className="font-bold text-orange">January 21</strong>. Register
               now
             </>
           )}
