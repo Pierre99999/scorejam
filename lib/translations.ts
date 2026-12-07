@@ -8,7 +8,7 @@ export const translations = {
       testimonials: "Testimonials",
       contact: "Contact",
       letsTalk: "Let's talk",
-      diagnosticCta: "Take the diagnostic",
+      diagnosticCta: "Book a 15-min call",
       // legacy keys, kept so old routes still compile until they are removed
       compass: "The Compass",
       switch: "The Switch",
@@ -1506,7 +1506,7 @@ export const translations = {
       testimonials: "Témoignages",
       contact: "Contact",
       letsTalk: "Parlons-en",
-      diagnosticCta: "Faire le diagnostic",
+      diagnosticCta: "Réserver un appel de 15 min",
       // clés héritées, conservées le temps de retirer les anciennes routes
       compass: "The Compass",
       switch: "The Switch",

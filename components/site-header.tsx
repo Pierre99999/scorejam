@@ -115,7 +115,7 @@ export function SiteHeader({ variant = "default" }: { variant?: "default" | "min
           </button>
 
           <a
-            href={links.freeDiagnostic[language]}
+            href={links.calendly}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden items-center gap-2 rounded-full bg-navy px-5 py-2.5 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-orange hover:text-navy-deep focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange focus-visible:ring-offset-2 lg:inline-flex"
@@ -177,7 +177,7 @@ export function SiteHeader({ variant = "default" }: { variant?: "default" | "min
 
               <div className="mt-4 flex flex-col gap-3 border-t border-line pt-4">
                 <a
-                  href={links.freeDiagnostic[language]}
+                  href={links.calendly}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex w-full items-center justify-center gap-2 rounded-full bg-navy py-3 font-semibold text-white transition-all hover:bg-orange hover:text-navy-deep"
