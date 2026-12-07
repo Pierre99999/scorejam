@@ -60,7 +60,7 @@ const EDITABLE: Record<Lang, MasterclassEditable> = {
 
 const CONTENT: Record<Lang, MasterclassContent> = {
   fr: {
-    eyebrow: "Masterclass · Trouvez ce qui bloque vraiment votre entreprise",
+    eyebrow: "Masterclass Diagnostic · Trouvez ce qui bloque vraiment votre entreprise",
     title: ["Vous réparez là où ça fait mal.", "C'est le problème."],
     lead: [
       "Pas assez de clients, des prix négociés, une croissance qui plafonne : ce sont des symptômes. La cause est presque toujours plus haut dans la chaîne.",
@@ -247,7 +247,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       "Si, à la fin de la journée, vous n'avez rien appris sur votre entreprise, je vous rembourse. Sans discussion.",
   },
   en: {
-    eyebrow: "Masterclass · Find what's really holding your company back",
+    eyebrow: "Masterclass Diagnostic · Find what's really holding your company back",
     title: ["You fix where it hurts.", "That's the problem."],
     lead: [
       "Not enough customers, prices under pressure, growth that plateaus: these are symptoms. The cause is almost always further up the chain.",

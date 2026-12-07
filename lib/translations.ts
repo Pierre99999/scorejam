@@ -311,7 +311,7 @@ export const translations = {
           tag: "strategy",
           cells: [
             "€26",
-            "How to diagnose your company: €299 (coming soon)",
+            "How to diagnose your company: €299",
             "€1,450, 10 modules and 4 h with the author",
             "€1,900 excl. tax, excl. travel",
             "Compass34: online diagnostic available, full version coming",
@@ -1810,7 +1810,7 @@ export const translations = {
           tag: "stratégie",
           cells: [
             "26 €",
-            "Comment diagnostiquer votre entreprise : 299 € (bientôt disponible)",
+            "Comment diagnostiquer votre entreprise : 299 €",
             "1 450 €, 10 modules et 4 h avec l'auteur",
             "1 900 € HT, hors déplacement",
             "Compass34 : diagnostic en ligne disponible, version complète à venir",
