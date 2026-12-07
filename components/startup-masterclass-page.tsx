@@ -98,7 +98,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
         "Vous savez quel maillon casse en premier : la valeur, la différence, la cible ou l'accès.",
         "Vous distinguez ce que vous savez de ce que vous supposez.",
         "Vous arrêtez de dépenser en aval d'un problème qui est en amont.",
-        "Vous dites pourquoi vous, en une phrase qu'aucun concurrent ne pourrait signer.",
+        "Vous savez si votre cible comprend pourquoi vous, ou si elle vous compare aux autres.",
         "Vous repartez avec un plan à 30 jours : un chantier, trois actions, une mesure.",
       ],
       closing:
@@ -116,22 +116,25 @@ const CONTENT: Record<Lang, MasterclassContent> = {
     },
     blockers: {
       title: "Votre entreprise plafonne. Apprenez à comprendre pourquoi.",
-      headers: ["Ce que vous apprenez", "Ce que ça règle"],
+      headers: ["La question que vous tranchez", "Ce que la réponse explique"],
       rows: [
         [
-          "Formuler le problème que vous réglez, sans parler de votre produit",
+          "Votre cible reconnaît-elle le problème que vous dites régler ?",
           "Un produit qu'il faut pousser, parce que personne ne l'attendait",
         ],
-        ["Énoncer un point de vue", "Des clients qui vous comparent sur le prix"],
         [
-          "Faire le portrait de votre client idéal, et dire qui vous refusez",
+          "Votre point de vue la fait-il accrocher, ou la laisse-t-il indifférente ?",
+          "Des clients qui vous comparent sur le prix",
+        ],
+        [
+          "Visez-vous les clients les plus sensibles à votre différence ?",
           "Du temps commercial perdu sur des clients qui ne resteront pas",
         ],
-        ["Écrire votre message avec les mots de vos clients", "Des campagnes qui ne convertissent pas"],
         [
-          "Lire la chaîne dans l'ordre et vous arrêter au premier maillon cassé",
-          "Des efforts dispersés sur dix chantiers à la fois",
+          "Votre message est-il entendu par ceux à qui il s'adresse ?",
+          "Des campagnes qui ne convertissent pas",
         ],
+        ["Lequel de ces maillons casse en premier ?", "Des efforts dispersés sur dix chantiers à la fois"],
       ],
     },
     program: {
@@ -154,13 +157,13 @@ const CONTENT: Record<Lang, MasterclassContent> = {
               time: "09h30",
               title: "Maillon 1 · La valeur",
               detail: "Réglez-vous un vrai problème ?",
-              benefit: "Vous formulez le problème et sa douleur, sans un mot sur votre produit.",
+              benefit: "Vous vérifiez que votre cible le reconnaît, et qu'il lui fait assez mal pour agir.",
             },
             {
               time: "11h00",
               title: "Maillon 2 · La différence",
               detail: "Comprend-on pourquoi vous ?",
-              benefit: "Vous écrivez votre point de vue en une phrase.",
+              benefit: "Vous testez si votre point de vue fait accrocher votre cible, ou la laisse indifférente.",
             },
           ],
         },
@@ -171,13 +174,13 @@ const CONTENT: Record<Lang, MasterclassContent> = {
               time: "13h45",
               title: "Maillon 3 · La cible",
               detail: "Savez-vous pour qui ?",
-              benefit: "Vous faites le portrait de votre client idéal, et vous dites qui vous refusez.",
+              benefit: "Vous vérifiez que vous visez les clients les plus sensibles à votre différence.",
             },
             {
               time: "15h05",
               title: "Maillon 4 · L'accès",
               detail: "Savez-vous les atteindre ?",
-              benefit: "Vous écrivez votre message, vous choisissez un canal et un objectif chiffré.",
+              benefit: "Vous vérifiez que votre message est entendu, et que vous savez d'où viennent vos clients.",
             },
             {
               time: "16h20",
@@ -280,7 +283,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
         "You know which link breaks first: value, difference, target or access.",
         "You can tell what you know from what you assume.",
         "You stop spending downstream of a problem that sits upstream.",
-        "You say why you, in one sentence no competitor could sign.",
+        "You know whether your target understands why you, or compares you to others.",
         "You leave with a 30-day plan: one project, three actions, one measure.",
       ],
       closing: "You don't leave with an audit report. You leave with a way of looking at your company.",
@@ -297,22 +300,22 @@ const CONTENT: Record<Lang, MasterclassContent> = {
     },
     blockers: {
       title: "Your company has plateaued. Learn to understand why.",
-      headers: ["What you learn", "What it fixes"],
+      headers: ["The question you settle", "What the answer explains"],
       rows: [
         [
-          "State the problem you solve, without talking about your product",
+          "Does your target recognize the problem you say you solve?",
           "A product you have to push, because nobody was waiting for it",
         ],
-        ["Express a point of view", "Customers who compare you on price"],
         [
-          "Portray your ideal customer, and say who you turn down",
+          "Does your point of view grab them, or leave them indifferent?",
+          "Customers who compare you on price",
+        ],
+        [
+          "Are you targeting the customers most sensitive to your difference?",
           "Sales time lost on customers who won't stay",
         ],
-        ["Write your message in your customers' words", "Campaigns that don't convert"],
-        [
-          "Read the chain in order and stop at the first broken link",
-          "Effort scattered across ten projects at once",
-        ],
+        ["Is your message heard by the people it's meant for?", "Campaigns that don't convert"],
+        ["Which of these links breaks first?", "Effort scattered across ten projects at once"],
       ],
     },
     program: {
@@ -335,13 +338,13 @@ const CONTENT: Record<Lang, MasterclassContent> = {
               time: "9:30",
               title: "Link 1 · Value",
               detail: "Do you solve a real problem?",
-              benefit: "You state the problem and its pain, without a word about your product.",
+              benefit: "You check that your target recognizes it, and that it hurts enough to act.",
             },
             {
               time: "11:00",
               title: "Link 2 · Difference",
               detail: "Do people understand why you?",
-              benefit: "You write your point of view in one sentence.",
+              benefit: "You test whether your point of view grabs your target, or leaves them indifferent.",
             },
           ],
         },
@@ -352,13 +355,13 @@ const CONTENT: Record<Lang, MasterclassContent> = {
               time: "13:45",
               title: "Link 3 · Target",
               detail: "Do you know who it's for?",
-              benefit: "You portray your ideal customer, and say who you turn down.",
+              benefit: "You check that you're targeting the customers most sensitive to your difference.",
             },
             {
               time: "15:05",
               title: "Link 4 · Access",
               detail: "Do you know how to reach them?",
-              benefit: "You write your message, pick a channel and a numeric goal.",
+              benefit: "You check that your message is heard, and that you know where your customers come from.",
             },
             {
               time: "16:20",
