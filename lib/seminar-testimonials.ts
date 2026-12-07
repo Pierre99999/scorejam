@@ -145,4 +145,13 @@ export const TESTIMONIALS: SeminarTestimonial[] = [
   en: "You have to be ready to hear some uncomfortable things, to realize quickly that we forget to know ourselves, to reconnect with the real points of focus that selling involves, and then to let yourself be carried by Pierre who, as usual, with his straight talk, down-to-earth common sense and surgically precise methodology, manages to give sales instinct to a scientist wrapped up in his product, to make a very good salesperson realize he is only moderately successful on the strength of what he already knows and could go much further, or to open the eyes of those who, like me, think sales isn't for them, and arm them with the right tools to make their revenue explode!",
   },
   },
+  {
+  name: "Vincent Lannoy",
+  role: "Responsable produit et GTM",
+  company: "DataScoot",
+  quote: {
+  fr: "C'était un plaisir de participer, de se faire gentiment chahuter dans nos réflexes et méthodes :-) Le plus intéressant est de combiner vente et positionnement stratégique, ce qui invite à un vrai travail. Mise en application immédiate, résultats à la clef. Top !",
+  en: "It was a pleasure to take part and have our reflexes and methods gently shaken up :-) The most interesting part is combining sales and strategic positioning, which calls for real work. Immediate application, with results to show for it. Excellent!",
+  },
+  },
 ]
