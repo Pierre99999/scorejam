@@ -373,7 +373,7 @@ export function MethodPage({ method }: { method: MethodKey }) {
                   <Presentation className="h-5 w-5" aria-hidden="true" />
                   <span className="text-xs font-semibold uppercase tracking-wider">{fm.masterclass.step}</span>
                 </div>
-                <h3 className="mt-4 font-serif text-2xl text-navy">{fm.masterclass.label}</h3>
+                <h3 className="mt-4 font-serif text-2xl text-navy">Masterclass {cfg.masterclass.name[language]}</h3>
               </header>
 
               <div className="min-w-0 flex-1">

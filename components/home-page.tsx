@@ -102,12 +102,31 @@ export function HomePage() {
         <span className="text-pretty">
           {language === "fr" ? (
             <>
-              Prochaine session du séminaire Sales Unlocked : <strong className="font-bold">le 18 janvier</strong>.
+              Prochaine session du séminaire vente : <strong className="font-bold">le 18 janvier</strong>.
               Inscrivez-vous
             </>
           ) : (
             <>
-              Next Sales Unlocked seminar: <strong className="font-bold">January 18</strong>. Register now
+              Next sales seminar: <strong className="font-bold">January 18</strong>. Register now
+            </>
+          )}
+        </span>
+        <ArrowRight className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+      </Link>
+      <Link
+        href="/startup-unlocked/masterclass"
+        className="group flex items-center justify-center gap-2 border-t border-white/10 bg-navy-deep px-6 py-2.5 text-center text-sm font-semibold text-white transition-colors hover:bg-navy"
+      >
+        <span className="text-pretty">
+          {language === "fr" ? (
+            <>
+              Prochaine session du séminaire stratégie :{" "}
+              <strong className="font-bold text-orange">le 21 janvier</strong>. Inscrivez-vous
+            </>
+          ) : (
+            <>
+              Next strategy seminar: <strong className="font-bold text-orange">January 21</strong>. Register
+              now
             </>
           )}
         </span>

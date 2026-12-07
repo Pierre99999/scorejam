@@ -15,11 +15,17 @@ import type { Lang, SeminarTestimonial } from "@/lib/seminar-testimonials"
  * ========================================================================== */
 
 /**
- * One Stripe payment link per date. While this list is empty, the booking
- * button tells visitors the dates are coming and offers to notify them.
+ * One Stripe payment link per date (must charge 299 €, book included).
  * Add each date's label in `sessions` below (FR and EN) when you add it here.
+ * If this list is empty, the booking button offers to notify visitors instead.
  */
-const SESSIONS: MasterclassSession[] = []
+const SESSIONS: MasterclassSession[] = [
+  {
+    id: "2027-01-21",
+    paymentUrl: "https://buy.stripe.com/cNiaEX7h07fz3dyee40co02?client_reference_id=startup-masterclass-2027-01-21",
+    soldOut: false,
+  },
+]
 
 const SEATS_PER_SESSION: number | null = null
 
@@ -54,13 +60,13 @@ const EDITABLE: Record<Lang, MasterclassEditable> = {
 
 const CONTENT: Record<Lang, MasterclassContent> = {
   fr: {
-    eyebrow: "Masterclass · Trouvez ce qui bloque vraiment votre entreprise",
+    eyebrow: "Masterclass Diagnostic · Trouvez ce qui bloque vraiment votre entreprise",
     title: ["Vous réparez là où ça fait mal.", "C'est le problème."],
     lead: [
       "Pas assez de clients, des prix négociés, une croissance qui plafonne : ce sont des symptômes. La cause est presque toujours plus haut dans la chaîne.",
       "En une journée, vous diagnostiquez votre propre entreprise et vous repartez avec le maillon à réparer en premier.",
     ],
-    meta: ["Date à venir", "Paris", "8 heures"],
+    meta: ["21 janvier 2027", "Paris", "8 heures"],
     price: "299 €, livre Startup Unlocked inclus, remis le jour J",
     seats: (n) => `${n} places par session`,
     guaranteeShort: "Satisfait ou remboursé",
@@ -222,15 +228,17 @@ const CONTENT: Record<Lang, MasterclassContent> = {
     closingLead:
       "Le livre Startup Unlocked vous est remis le jour J. À apporter : la liste de vos dix meilleurs clients, et l'origine de vos dix derniers.",
     faqBookAnswer: "Oui. Le livre Startup Unlocked vous est remis le jour J.",
-    closing: "Date à venir · Paris · 9h – 17h",
+    closing: "Jeudi 21 janvier 2027 · Paris · 9h – 17h",
     cta: "Je réserve ma place",
     chooseDate: "Choisissez votre date",
     soldOut: "Complet",
-    sessions: {},
+    sessions: {
+      "2027-01-21": { label: "Jeudi 21 janvier 2027", detail: "Paris · 9h – 17h" },
+    },
     noSessions: {
-      title: "Dates à venir",
-      detail: "La première session sera annoncée prochainement. Écrivez-nous pour être prévenu en priorité.",
-      cta: "Être prévenu de la date",
+      title: "Jeudi 21 janvier 2027",
+      detail: "Paris · 9h – 17h. Les inscriptions ouvrent très bientôt. Écrivez-nous pour être prévenu en priorité.",
+      cta: "Être prévenu de l'ouverture",
       href: "/contact",
     },
     newTab: "ouvre un nouvel onglet",
@@ -239,13 +247,13 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       "Si, à la fin de la journée, vous n'avez rien appris sur votre entreprise, je vous rembourse. Sans discussion.",
   },
   en: {
-    eyebrow: "Masterclass · Find what's really holding your company back",
+    eyebrow: "Masterclass Diagnostic · Find what's really holding your company back",
     title: ["You fix where it hurts.", "That's the problem."],
     lead: [
       "Not enough customers, prices under pressure, growth that plateaus: these are symptoms. The cause is almost always further up the chain.",
       "In one day, you diagnose your own company and leave knowing which link to fix first.",
     ],
-    meta: ["Date to be announced", "Paris", "8 hours"],
+    meta: ["January 21, 2027", "Paris", "8 hours"],
     price: "€299, Startup Unlocked book included, handed to you on the day",
     seats: (n) => `${n} seats per session`,
     guaranteeShort: "Satisfied or refunded",
@@ -403,15 +411,17 @@ const CONTENT: Record<Lang, MasterclassContent> = {
     closingLead:
       "The Startup Unlocked book is handed to you on the day. Bring the list of your ten best customers, and where your last ten came from.",
     faqBookAnswer: "Yes. The Startup Unlocked book is handed to you on the day.",
-    closing: "Date to be announced · Paris · 9am – 5pm",
+    closing: "Thursday, January 21, 2027 · Paris · 9am – 5pm",
     cta: "Book my place",
     chooseDate: "Choose your date",
     soldOut: "Sold out",
-    sessions: {},
+    sessions: {
+      "2027-01-21": { label: "Thursday, January 21, 2027", detail: "Paris · 9am – 5pm" },
+    },
     noSessions: {
-      title: "Dates to be announced",
-      detail: "The first session will be announced soon. Write to us to be notified first.",
-      cta: "Notify me of the date",
+      title: "Thursday, January 21, 2027",
+      detail: "Paris · 9am – 5pm. Registration opens very soon. Write to us to be notified first.",
+      cta: "Notify me when it opens",
       href: "/contact",
     },
     newTab: "opens a new tab",

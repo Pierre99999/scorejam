@@ -65,6 +65,7 @@ export type GuidedFormat = {
 
 /** The one-day public masterclass. A null `href` means registration isn't open yet. */
 export type MasterclassFormat = {
+  name: LocalizedString
   title: LocalizedString
   price: LocalizedString
   href: string | null
@@ -145,6 +146,7 @@ export const methods: Record<MethodKey, Method> = {
       buy: { en: "https://a.co/d/dveCYfg", fr: "https://amzn.eu/d/7DKBoCU" },
     },
     masterclass: {
+      name: { en: "Diagnostic", fr: "Diagnostic" },
       title: { en: "How to diagnose your company", fr: "Comment diagnostiquer votre entreprise" },
       price: { en: "€299", fr: "299 €" },
       href: "/startup-unlocked/masterclass",
@@ -200,6 +202,7 @@ export const methods: Record<MethodKey, Method> = {
       },
     },
     masterclass: {
+      name: { en: "Decision", fr: "Décision" },
       title: {
         en: "Turn sales conversations into buying decisions",
         fr: "Transformer les conversations commerciales en décisions d'achat",
