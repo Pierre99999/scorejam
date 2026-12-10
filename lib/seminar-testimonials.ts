@@ -168,8 +168,8 @@ export const TESTIMONIALS: SeminarTestimonial[] = [
   role: "CEO",
   company: "Formula",
   quote: {
-  fr: "Hier j'ai fait la formation, et aujourd'hui j'ai travaillé différemment : normalement 1 500 €/mois de contrat signé ce matin. Un grand merci Pierre !",
-  en: "Yesterday I took the training, and today I worked differently: a €1,500/month contract should be signed this morning. A big thank you, Pierre!",
+  fr: "Tous les entrepreneurs devraient passer par une journée où ils se mettent à la place de leurs clients et apprennent à leur parler. C'est très riche car chacun présente son business, ses problématiques du moment, et Pierre nous met en situation. Merci pour cette journée !",
+  en: "Every entrepreneur should spend a day putting themselves in their customers' shoes and learning how to talk to them. It's very rich because everyone presents their business and their current challenges, and Pierre puts us into real situations. Thank you for this day!",
   },
   },
   ]
