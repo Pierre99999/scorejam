@@ -227,7 +227,7 @@ export const translations = {
         comingSoonNote: "The book is being written. It is not available yet.",
       },
       masterclass: {
-        label: "The Masterclass",
+        label: "A working day with Pierre",
         step: "Learn in a day",
         desc: "One day in a small group to apply the method to your own case, with the author.",
         meta: "One day · Paris · once a month",
@@ -275,7 +275,7 @@ export const translations = {
         title: "The best companies are built.",
         titleHighlight: "The best deals are too.",
         subtitle:
-          "Two methods, published as a book, a one-day masterclass, a video program, an on-site day and software. One to build a coherent company, one to turn conversations into decisions.",
+          "Two methods, published as a book, a working day with Pierre, a video program, an on-site day and software. One to build a coherent company, one to turn conversations into decisions.",
         signature: "Two methods. Three ways to live them.",
         ctaStartup: "Discover Startup Unlocked",
         ctaSales: "Discover Sales Unlocked",
@@ -305,7 +305,7 @@ export const translations = {
         title: "Two methods, five formats.",
         intro: "Each method can be read, learned in a day, worked through, lived as a team and applied every day.",
         methodHeader: "Method",
-        columns: ["The book", "One-day masterclass", "The video program", "The on-site day", "The software"],
+        columns: ["The book", "A working day with Pierre", "The video program", "The on-site day", "The software"],
         startup: {
           name: "Startup Unlocked",
           tag: "strategy",
@@ -386,7 +386,7 @@ export const translations = {
           rows: [
             { label: "Domain", value: "Company strategy" },
             { label: "For whom", value: "Founders and leadership teams of startups before Series B" },
-            { label: "Formats", value: "Book, masterclass, video program, on-site day, Compass34 software" },
+            { label: "Formats", value: "Book, a working day with Pierre, video program, on-site day, Compass34 software" },
             { label: "Languages", value: "English and French" },
           ],
           note: "",
@@ -449,7 +449,7 @@ export const translations = {
           rows: [
             { label: "Domain", value: "Complex B2B sales" },
             { label: "For whom", value: "Founders who sell, sales leaders and reps, from startup to enterprise" },
-            { label: "Formats", value: "Book, masterclass, video program, on-site day, Switch software" },
+            { label: "Formats", value: "Book, a working day with Pierre, video program, on-site day, Switch software" },
             { label: "Languages", value: "English and French (video program in French)" },
           ],
           note: "SPIN, MEDDIC, Challenger, or your own playbook: Sales Unlocked does not replace your methodology.",
@@ -1726,7 +1726,7 @@ export const translations = {
         comingSoonNote: "Le livre est en cours d'écriture. Il n'est pas encore disponible.",
       },
       masterclass: {
-        label: "La masterclass",
+        label: "Une journée de travail avec Pierre",
         step: "Apprendre en une journée",
         desc: "Une journée en petit groupe pour appliquer la méthode à votre propre cas, avec l'auteur.",
         meta: "Une journée · Paris · une fois par mois",
@@ -1774,7 +1774,7 @@ export const translations = {
         title: "Les meilleures entreprises se construisent.",
         titleHighlight: "Les meilleurs deals aussi.",
         subtitle:
-          "Deux méthodes éditées en livre, en masterclass d'une journée, en programme vidéo, en journée sur site et en logiciel. L'une pour construire une entreprise cohérente, l'autre pour transformer les échanges en décisions.",
+          "Deux méthodes éditées en livre, en une journée de travail avec Pierre, en programme vidéo, en journée sur site et en logiciel. L'une pour construire une entreprise cohérente, l'autre pour transformer les échanges en décisions.",
         signature: "Deux méthodes. Trois façons de les vivre.",
         ctaStartup: "Découvrir Startup Unlocked",
         ctaSales: "Découvrir Sales Unlocked",
@@ -1804,7 +1804,7 @@ export const translations = {
         title: "Deux méthodes, cinq formats.",
         intro: "Chaque méthode se lit, s'apprend en une journée, se travaille, se vit en équipe et s'applique au quotidien.",
         methodHeader: "Méthode",
-        columns: ["Le livre", "Masterclass une journée", "Le programme vidéo", "La journée sur site", "Le logiciel"],
+        columns: ["Le livre", "Une journée de travail avec Pierre", "Le programme vidéo", "La journée sur site", "Le logiciel"],
         startup: {
           name: "Startup Unlocked",
           tag: "stratégie",
@@ -1885,7 +1885,7 @@ export const translations = {
           rows: [
             { label: "Domaine", value: "La stratégie d'entreprise" },
             { label: "Pour qui", value: "Fondateurs et équipes dirigeantes de startups avant la série B" },
-            { label: "Formats", value: "Livre, masterclass, programme vidéo, journée sur site, logiciel Compass34" },
+            { label: "Formats", value: "Livre, une journée de travail avec Pierre, programme vidéo, journée sur site, logiciel Compass34" },
             { label: "Langues", value: "Français et anglais" },
           ],
           note: "",
@@ -1947,7 +1947,7 @@ export const translations = {
           rows: [
             { label: "Domaine", value: "La vente B2B complexe" },
             { label: "Pour qui", value: "Fondateurs qui vendent, directeurs commerciaux et commerciaux, de la startup au grand groupe" },
-            { label: "Formats", value: "Livre, masterclass, programme vidéo, journée sur site, logiciel Switch" },
+            { label: "Formats", value: "Livre, une journée de travail avec Pierre, programme vidéo, journée sur site, logiciel Switch" },
             { label: "Langues", value: "Français et anglais (programme vidéo en français)" },
           ],
           note: "SPIN, MEDDIC, Challenger, ou votre propre playbook : Sales Unlocked ne remplace pas votre méthodologie.",

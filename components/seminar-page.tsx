@@ -56,7 +56,7 @@ const EDITABLE: Record<Lang, MasterclassEditable> = {
 
 const CONTENT: Record<Lang, MasterclassContent> = {
   fr: {
-    eyebrow: "Masterclass Décision · Transformer les conversations commerciales en décisions d'achat",
+    eyebrow: "Décision, une journée de travail avec Pierre · Transformer les conversations commerciales en décisions d'achat",
     title: ["Vos prospects sont intéressés.", "Alors pourquoi n'achètent-ils pas\u00a0?"],
     lead: [
       "Votre travail n'est pas de convaincre quelqu'un d'acheter. C'est de comprendre ce qui le fait décider.",
@@ -115,7 +115,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       title: "Vous ne repartez pas avec des notes. Vous repartez avec une méthode de travail.",
       lead: [
         "La plupart des formations commerciales vous apprennent des techniques. Le lendemain, vous retournez dans votre entreprise et reprenez vos anciennes habitudes.",
-        "La masterclass Décision est construite différemment.",
+        "La journée de travail avec Pierre « Décision » est construite différemment.",
       ],
       pillars: [
         {
@@ -124,7 +124,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
         },
         {
           title: "Un livre pour approfondir.",
-          body: "Sales Unlocked, remis le jour de la masterclass, formalise l'intégralité de la méthode pour vous permettre d'y revenir à tout moment.",
+          body: "Sales Unlocked, remis lors de cette journée de travail avec Pierre, formalise l'intégralité de la méthode pour vous permettre d'y revenir à tout moment.",
         },
         {
           title: "Un logiciel pour l'appliquer.",
@@ -251,7 +251,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
     guarantee: "Je crois tellement à ce séminaire que si vous n'êtes pas satisfait, je vous rembourse la journée.",
   },
   en: {
-    eyebrow: "Masterclass Decision · Turn sales conversations into buying decisions",
+    eyebrow: "Decision, a working day with Pierre · Turn sales conversations into buying decisions",
     title: ["Your prospects are interested.", "So why aren't they buying?"],
     lead: [
       "Your job isn't to convince someone to buy. It's to understand what makes them decide.",
@@ -307,7 +307,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       title: "You don't leave with notes. You leave with a way of working.",
       lead: [
         "Most sales training teaches you techniques. The next day, you go back to your company and slip into your old habits.",
-        "The Decision masterclass is built differently.",
+        "The "Decision" working day with Pierre is built differently.",
       ],
       pillars: [
         {
