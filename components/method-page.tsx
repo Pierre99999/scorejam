@@ -101,7 +101,7 @@ export function MethodPage({ method }: { method: MethodKey }) {
                     href="/sales-unlocked/masterclass"
                     className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 font-semibold transition-colors ${th.onSurfaceBorder} ${th.onSurface} ${th.onSurfaceHover}`}
                   >
-                    Masterclass
+                    {language === "fr" ? "Une journée de travail avec Pierre" : "A working day with Pierre"}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </>
@@ -117,7 +117,7 @@ export function MethodPage({ method }: { method: MethodKey }) {
                     href="/startup-unlocked/masterclass"
                     className={`inline-flex items-center gap-2 rounded-full border px-6 py-3 font-semibold transition-colors ${th.onSurfaceBorder} ${th.onSurface} ${th.onSurfaceHover}`}
                   >
-                    Masterclass
+                    {language === "fr" ? "Une journée de travail avec Pierre" : "A working day with Pierre"}
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
                 </>
@@ -373,7 +373,7 @@ export function MethodPage({ method }: { method: MethodKey }) {
                   <Presentation className="h-5 w-5" aria-hidden="true" />
                   <span className="text-xs font-semibold uppercase tracking-wider">{fm.masterclass.step}</span>
                 </div>
-                <h3 className="mt-4 font-serif text-2xl text-navy">Masterclass {cfg.masterclass.name[language]}</h3>
+                <h3 className="mt-4 font-serif text-2xl text-navy">{cfg.masterclass.name[language]}, {language === "fr" ? "une journée de travail avec Pierre" : "a working day with Pierre"}</h3>
               </header>
 
               <div className="min-w-0 flex-1">

@@ -60,7 +60,7 @@ const EDITABLE: Record<Lang, MasterclassEditable> = {
 
 const CONTENT: Record<Lang, MasterclassContent> = {
   fr: {
-    eyebrow: "Masterclass Diagnostic · Trouvez ce qui bloque vraiment votre entreprise",
+    eyebrow: "Diagnostic, une journée de travail avec Pierre · Trouvez ce qui bloque vraiment votre entreprise",
     title: [
       "Vous savez ce qui ne fonctionne pas dans votre entreprise.",
       "Mais savez-vous pourquoi ?",
@@ -250,7 +250,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       "Si, à la fin de la journée, vous n'avez rien appris sur votre entreprise, je vous rembourse. Sans discussion.",
   },
   en: {
-    eyebrow: "Masterclass Diagnostic · Find what's really holding your company back",
+    eyebrow: "Diagnostic, a working day with Pierre · Find what's really holding your company back",
     title: [
       "You know what isn't working in your company.",
       "But do you know why?",
