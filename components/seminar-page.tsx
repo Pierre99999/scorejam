@@ -132,8 +132,17 @@ const CONTENT: Record<Lang, MasterclassContent> = {
         },
       ],
       closing:
-        "L'objectif n'est pas de devenir un meilleur commercial pendant huit heures. C'est de changer durablement votre façon de travailler.",
-    },
+      "L'objectif n'est pas de devenir un meilleur commercial pendant huit heures. C'est de changer durablement votre façon de travailler.",
+  },
+  whyNow: {
+    title: "Pourquoi maintenant ?",
+    question: "Combien de temps consacrez-vous à des ventes que vous ne gagnerez jamais ?",
+    paragraphs: [
+      "Des heures de préparation. Des démonstrations. Des propositions commerciales. Des relances. Des semaines à attendre une décision qui ne viendra pas.",
+      "À 299 €, cette journée n'a pas besoin de transformer l'intégralité de vos performances commerciales pour être rentabilisée.",
+    ],
+    closing: "Il suffit parfois d'identifier une mauvaise opportunité plus tôt ou de débloquer une seule vente.",
+  },
     audience: {
       title: "Pour qui ?",
       groups: [
@@ -315,8 +324,17 @@ const CONTENT: Record<Lang, MasterclassContent> = {
         },
       ],
       closing:
-        "The goal isn't to become a better salesperson for eight hours. It's to change the way you work for good.",
-    },
+      "The goal isn't to become a better salesperson for eight hours. It's to change the way you work for good.",
+  },
+  whyNow: {
+    title: "Why now?",
+    question: "How much time do you spend on deals you'll never win?",
+    paragraphs: [
+      "Hours of preparation. Demos. Proposals. Follow-ups. Weeks waiting for a decision that never comes.",
+      "At €299, this day doesn't need to transform your entire sales performance to pay for itself.",
+    ],
+    closing: "Sometimes all it takes is spotting a bad opportunity sooner, or unblocking a single deal.",
+  },
     audience: {
       title: "Who should attend?",
       groups: [
