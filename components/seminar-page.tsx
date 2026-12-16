@@ -307,7 +307,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       title: "You don't leave with notes. You leave with a way of working.",
       lead: [
         "Most sales training teaches you techniques. The next day, you go back to your company and slip into your old habits.",
-        "The "Decision" working day with Pierre is built differently.",
+        'The "Decision" working day with Pierre is built differently.',
       ],
       pillars: [
         {
