@@ -102,7 +102,7 @@ export function HomePage() {
         <span className="text-pretty">
           {language === "fr" ? (
             <>
-              Prochaine session de une journée de travail avec Pierre (vente) : <strong className="font-bold">le 18 janvier</strong>.
+              Prochaine session d&apos;une journée de travail avec Pierre (vente) : <strong className="font-bold">le 18 janvier</strong>.
               Inscrivez-vous
             </>
           ) : (
@@ -120,7 +120,7 @@ export function HomePage() {
         <span className="text-pretty">
           {language === "fr" ? (
             <>
-              Prochaine session de une journée de travail avec Pierre (stratégie) :{" "}
+              Prochaine session d&apos;une journée de travail avec Pierre (stratégie) :{" "}
               <strong className="font-bold text-orange">le 21 janvier</strong>. Inscrivez-vous
             </>
           ) : (
