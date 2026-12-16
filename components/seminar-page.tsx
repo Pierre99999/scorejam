@@ -105,7 +105,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
           label: "Débloquer vos ventes.",
           body: "Identifier ce qui empêche réellement votre prospect de prendre une décision.",
         },
-        { label: "Créer de l'urgence.", body: "Faire émerger les raisons pour lesquelles votre prospect doit agir." },
+        { label: "Trouver l'urgence.", body: "Faire émerger les raisons pour lesquelles votre prospect doit agir." },
         { label: "Mieux préparer vos rendez-vous.", body: "Savoir ce que vous devez découvrir et pourquoi." },
         { label: "Piloter vos opportunités.", body: "Ne plus confondre votre perception d'un deal avec sa réalité." },
       ],
@@ -288,7 +288,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       items: [
         { label: "Qualify better.", body: "Know quickly whether an opportunity deserves your time." },
         { label: "Unblock your sales.", body: "Identify what's really stopping your prospect from making a decision." },
-        { label: "Create urgency.", body: "Bring out the reasons your prospect needs to act." },
+        { label: "Find the urgency.", body: "Bring out the reasons your prospect needs to act." },
         { label: "Prepare your meetings better.", body: "Know what you need to find out, and why." },
         { label: "Steer your opportunities.", body: "Stop confusing how a deal feels with how it actually is." },
       ],
