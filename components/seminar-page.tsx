@@ -95,16 +95,21 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       },
     ],
     outcomes: {
-      title: "Après une journée, vous ne regarderez plus votre pipeline de la même façon.",
-      intro: "Vous saurez :",
+      title:
+        "Une journée pour apprendre à identifier les opportunités que vous pouvez réellement gagner, comprendre ce qui empêche vos prospects de décider et savoir exactement comment faire avancer chaque vente.",
+      subtitle: "Le lendemain, vous ne vendrez plus de la même façon.",
+      intro: "Vous aurez une méthode pour :",
       items: [
-        "Distinguer les vraies opportunités des vœux pieux.",
-        "Identifier ce qui empêche réellement un prospect de décider.",
-        "Arrêter de perdre du temps sur des deals que vous ne devriez pas poursuivre.",
-        "Faire avancer les conversations vers des décisions, pas vers des relances sans fin.",
-        "Savoir quoi demander ensuite — et pourquoi.",
+        { label: "Mieux qualifier.", body: "Savoir rapidement si une opportunité mérite votre temps." },
+        {
+          label: "Débloquer vos ventes.",
+          body: "Identifier ce qui empêche réellement votre prospect de prendre une décision.",
+        },
+        { label: "Créer de l'urgence.", body: "Faire émerger les raisons pour lesquelles votre prospect doit agir." },
+        { label: "Mieux préparer vos rendez-vous.", body: "Savoir ce que vous devez découvrir et pourquoi." },
+        { label: "Piloter vos opportunités.", body: "Ne plus confondre votre perception d'un deal avec sa réalité." },
       ],
-      closing: "Ce n'est pas une énième technique de vente. C'est une nouvelle façon de penser.",
+      closing: "Moins de relances inutiles. Moins de temps perdu. Des décisions plus rapides.",
     },
     method: {
       title: "Vous ne repartez pas avec des notes. Vous repartez avec une méthode de travail.",
@@ -276,16 +281,18 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       },
     ],
     outcomes: {
-      title: "After one day, you won't look at your pipeline the same way.",
-      intro: "You'll know how to:",
+      title:
+        "One day to learn how to spot the opportunities you can actually win, understand what stops your prospects from deciding, and know exactly how to move each sale forward.",
+      subtitle: "The next day, you won't sell the same way.",
+      intro: "You'll have a method to:",
       items: [
-        "Distinguish real opportunities from wishful thinking.",
-        "Identify what's actually preventing a prospect from deciding.",
-        "Stop wasting time on deals you shouldn't pursue.",
-        "Move conversations toward decisions, not endless follow-ups.",
-        "Know what to ask next — and why.",
+        { label: "Qualify better.", body: "Know quickly whether an opportunity deserves your time." },
+        { label: "Unblock your sales.", body: "Identify what's really stopping your prospect from making a decision." },
+        { label: "Create urgency.", body: "Bring out the reasons your prospect needs to act." },
+        { label: "Prepare your meetings better.", body: "Know what you need to find out, and why." },
+        { label: "Steer your opportunities.", body: "Stop confusing how a deal feels with how it actually is." },
       ],
-      closing: "This isn't another sales technique. It's a new way of thinking.",
+      closing: "Fewer pointless follow-ups. Less wasted time. Faster decisions.",
     },
     method: {
       title: "You don't leave with notes. You leave with a way of working.",

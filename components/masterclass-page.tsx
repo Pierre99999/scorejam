@@ -31,7 +31,13 @@ export type MasterclassContent = {
   problemLead: [string, string]
   practiceTitle: string
   questions: { title: string; body: string }[]
-  outcomes: { title: string; intro?: string; items: string[]; closing: string }
+  outcomes: {
+    title: string
+    subtitle?: string
+    intro?: string
+    items: (string | { label: string; body: string })[]
+    closing: string
+  }
   method?: {
     title: string
     lead: string[]
@@ -579,19 +585,35 @@ export function MasterclassPage({ config }: { config: MasterclassConfig }) {
             >
               {t.outcomes.title}
             </h2>
+            {t.outcomes.subtitle ? (
+              <p className="mt-10 text-balance font-serif text-xl font-normal leading-snug text-orange md:text-2xl">
+                {t.outcomes.subtitle}
+              </p>
+            ) : null}
             {t.outcomes.intro ? (
-              <p className="mt-10 text-lg leading-relaxed text-white/70 md:text-xl">{t.outcomes.intro}</p>
+              <p
+                className={`${t.outcomes.subtitle ? "mt-6" : "mt-10"} text-lg leading-relaxed text-white/70 md:text-xl`}
+              >
+                {t.outcomes.intro}
+              </p>
             ) : null}
             <ul className={`${t.outcomes.intro ? "mt-6" : "mt-10"} flex flex-col`}>
               {t.outcomes.items.map((item) => (
                 <li
-                  key={item}
+                  key={typeof item === "string" ? item : item.label}
                   className="flex items-baseline gap-4 border-t border-white/15 py-4 text-lg leading-relaxed text-white last:border-b md:text-xl"
                 >
                   <span className="text-orange" aria-hidden="true">
                     {"→"}
                   </span>
-                  <span className="text-pretty">{item}</span>
+                  {typeof item === "string" ? (
+                    <span className="text-pretty">{item}</span>
+                  ) : (
+                    <span className="text-pretty">
+                      <strong className="font-semibold">{item.label}</strong>{" "}
+                      <span className="text-white/75">{item.body}</span>
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
