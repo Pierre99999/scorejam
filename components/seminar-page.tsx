@@ -57,7 +57,7 @@ const EDITABLE: Record<Lang, MasterclassEditable> = {
 const CONTENT: Record<Lang, MasterclassContent> = {
   fr: {
     eyebrow: "Masterclass Décision · Transformer les conversations commerciales en décisions d'achat",
-    title: ["La plupart des commerciaux essaient de vendre.", "C'est bien ça le problème."],
+    title: ["Vos prospects sont intéressés.", "Alors pourquoi n'achètent-ils pas\u00a0?"],
     lead: [
       "Votre travail n'est pas de convaincre quelqu'un d'acheter. C'est de comprendre ce qui le fait décider.",
       "Une journée pour repenser tout ce que vous pensiez savoir sur la vente.",
@@ -95,17 +95,54 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       },
     ],
     outcomes: {
-      title: "Après une journée, vous ne regarderez plus votre pipeline de la même façon.",
-      intro: "Vous saurez :",
+      title:
+        "Une journée pour apprendre à identifier les opportunités que vous pouvez réellement gagner, comprendre ce qui empêche vos prospects de décider et savoir exactement comment faire avancer chaque vente.",
+      subtitle: "Le lendemain, vous ne vendrez plus de la même façon.",
+      intro: "Vous aurez une méthode pour :",
       items: [
-        "Distinguer les vraies opportunités des vœux pieux.",
-        "Identifier ce qui empêche réellement un prospect de décider.",
-        "Arrêter de perdre du temps sur des deals que vous ne devriez pas poursuivre.",
-        "Faire avancer les conversations vers des décisions, pas vers des relances sans fin.",
-        "Savoir quoi demander ensuite — et pourquoi.",
+        { label: "Mieux qualifier.", body: "Savoir rapidement si une opportunité mérite votre temps." },
+        {
+          label: "Débloquer vos ventes.",
+          body: "Identifier ce qui empêche réellement votre prospect de prendre une décision.",
+        },
+        { label: "Trouver l'urgence.", body: "Faire émerger les raisons pour lesquelles votre prospect doit agir." },
+        { label: "Mieux préparer vos rendez-vous.", body: "Savoir ce que vous devez découvrir et pourquoi." },
+        { label: "Piloter vos opportunités.", body: "Ne plus confondre votre perception d'un deal avec sa réalité." },
       ],
-      closing: "Ce n'est pas une énième technique de vente. C'est une nouvelle façon de penser.",
+      closing: "Moins de relances inutiles. Moins de temps perdu. Des décisions plus rapides.",
     },
+    method: {
+      title: "Vous ne repartez pas avec des notes. Vous repartez avec une méthode de travail.",
+      lead: [
+        "La plupart des formations commerciales vous apprennent des techniques. Le lendemain, vous retournez dans votre entreprise et reprenez vos anciennes habitudes.",
+        "La masterclass Décision est construite différemment.",
+      ],
+      pillars: [
+        {
+          title: "Une méthode pour savoir quoi faire.",
+          body: "Une discipline de vente structurée autour de la construction de la décision d'achat, et non de la progression dans un pipeline.",
+        },
+        {
+          title: "Un livre pour approfondir.",
+          body: "Sales Unlocked, remis le jour de la masterclass, formalise l'intégralité de la méthode pour vous permettre d'y revenir à tout moment.",
+        },
+        {
+          title: "Un logiciel pour l'appliquer.",
+          body: "Switch, un logiciel conçu spécifiquement pour mettre cette méthode en œuvre dans vos véritables conversations commerciales.",
+        },
+      ],
+      closing:
+      "L'objectif n'est pas de devenir un meilleur commercial pendant huit heures. C'est de changer durablement votre façon de travailler.",
+  },
+  whyNow: {
+    title: "Pourquoi maintenant ?",
+    question: "Combien de temps consacrez-vous à des ventes que vous ne gagnerez jamais ?",
+    paragraphs: [
+      "Des heures de préparation. Des démonstrations. Des propositions commerciales. Des relances. Des semaines à attendre une décision qui ne viendra pas.",
+      "À 299 €, cette journée n'a pas besoin de transformer l'intégralité de vos performances commerciales pour être rentabilisée.",
+    ],
+    closing: "Il suffit parfois d'identifier une mauvaise opportunité plus tôt ou de débloquer une seule vente.",
+  },
     audience: {
       title: "Pour qui ?",
       groups: [
@@ -215,7 +252,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
   },
   en: {
     eyebrow: "Masterclass Decision · Turn sales conversations into buying decisions",
-    title: ["Most salespeople are trying to sell.", "That's the problem."],
+    title: ["Your prospects are interested.", "So why aren't they buying?"],
     lead: [
       "Your job isn't to convince someone to buy. It's to understand what makes them decide.",
       "One day to rethink everything you thought you knew about selling.",
@@ -253,17 +290,51 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       },
     ],
     outcomes: {
-      title: "After one day, you won't look at your pipeline the same way.",
-      intro: "You'll know how to:",
+      title:
+        "One day to learn how to spot the opportunities you can actually win, understand what stops your prospects from deciding, and know exactly how to move each sale forward.",
+      subtitle: "The next day, you won't sell the same way.",
+      intro: "You'll have a method to:",
       items: [
-        "Distinguish real opportunities from wishful thinking.",
-        "Identify what's actually preventing a prospect from deciding.",
-        "Stop wasting time on deals you shouldn't pursue.",
-        "Move conversations toward decisions, not endless follow-ups.",
-        "Know what to ask next — and why.",
+        { label: "Qualify better.", body: "Know quickly whether an opportunity deserves your time." },
+        { label: "Unblock your sales.", body: "Identify what's really stopping your prospect from making a decision." },
+        { label: "Find the urgency.", body: "Bring out the reasons your prospect needs to act." },
+        { label: "Prepare your meetings better.", body: "Know what you need to find out, and why." },
+        { label: "Steer your opportunities.", body: "Stop confusing how a deal feels with how it actually is." },
       ],
-      closing: "This isn't another sales technique. It's a new way of thinking.",
+      closing: "Fewer pointless follow-ups. Less wasted time. Faster decisions.",
     },
+    method: {
+      title: "You don't leave with notes. You leave with a way of working.",
+      lead: [
+        "Most sales training teaches you techniques. The next day, you go back to your company and slip into your old habits.",
+        "The Decision masterclass is built differently.",
+      ],
+      pillars: [
+        {
+          title: "A method to know what to do.",
+          body: "A sales discipline built around how the buying decision takes shape, not around moving deals through a pipeline.",
+        },
+        {
+          title: "A book to go deeper.",
+          body: "Sales Unlocked, handed to you on the day, sets out the whole method so you can come back to it at any time.",
+        },
+        {
+          title: "Software to apply it.",
+          body: "Switch, software designed specifically to put this method to work in your real sales conversations.",
+        },
+      ],
+      closing:
+      "The goal isn't to become a better salesperson for eight hours. It's to change the way you work for good.",
+  },
+  whyNow: {
+    title: "Why now?",
+    question: "How much time do you spend on deals you'll never win?",
+    paragraphs: [
+      "Hours of preparation. Demos. Proposals. Follow-ups. Weeks waiting for a decision that never comes.",
+      "At €299, this day doesn't need to transform your entire sales performance to pay for itself.",
+    ],
+    closing: "Sometimes all it takes is spotting a bad opportunity sooner, or unblocking a single deal.",
+  },
     audience: {
       title: "Who should attend?",
       groups: [

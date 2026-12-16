@@ -31,7 +31,20 @@ export type MasterclassContent = {
   problemLead: [string, string]
   practiceTitle: string
   questions: { title: string; body: string }[]
-  outcomes: { title: string; intro?: string; items: string[]; closing: string }
+  outcomes: {
+    title: string
+    subtitle?: string
+    intro?: string
+    items: (string | { label: string; body: string })[]
+    closing: string
+  }
+  method?: {
+    title: string
+    lead: string[]
+    pillars: { title: string; body: string }[]
+    closing: string
+  }
+  whyNow?: { title: string; question: string; paragraphs: string[]; closing: string }
   audience: { title: string; groups: string[]; warning: string }
   blockers: { title: string; lead?: string; headers: [string, string]; rows: [string, string][] }
   program: {
@@ -573,19 +586,35 @@ export function MasterclassPage({ config }: { config: MasterclassConfig }) {
             >
               {t.outcomes.title}
             </h2>
+            {t.outcomes.subtitle ? (
+              <p className="mt-10 text-balance font-serif text-xl font-normal leading-snug text-orange md:text-2xl">
+                {t.outcomes.subtitle}
+              </p>
+            ) : null}
             {t.outcomes.intro ? (
-              <p className="mt-10 text-lg leading-relaxed text-white/70 md:text-xl">{t.outcomes.intro}</p>
+              <p
+                className={`${t.outcomes.subtitle ? "mt-6" : "mt-10"} text-lg leading-relaxed text-white/70 md:text-xl`}
+              >
+                {t.outcomes.intro}
+              </p>
             ) : null}
             <ul className={`${t.outcomes.intro ? "mt-6" : "mt-10"} flex flex-col`}>
               {t.outcomes.items.map((item) => (
                 <li
-                  key={item}
+                  key={typeof item === "string" ? item : item.label}
                   className="flex items-baseline gap-4 border-t border-white/15 py-4 text-lg leading-relaxed text-white last:border-b md:text-xl"
                 >
                   <span className="text-orange" aria-hidden="true">
                     {"→"}
                   </span>
-                  <span className="text-pretty">{item}</span>
+                  {typeof item === "string" ? (
+                    <span className="text-pretty">{item}</span>
+                  ) : (
+                    <span className="text-pretty">
+                      <strong className="font-semibold">{item.label}</strong>{" "}
+                      <span className="text-white/75">{item.body}</span>
+                    </span>
+                  )}
                 </li>
               ))}
             </ul>
@@ -599,6 +628,39 @@ export function MasterclassPage({ config }: { config: MasterclassConfig }) {
             </div>
           </div>
         </section>
+
+        {t.method ? (
+          <section aria-labelledby="seminar-method" className="border-b border-line px-6 py-20 md:px-10 md:py-24">
+            <div className="mx-auto max-w-[900px]">
+              <h2
+                id="seminar-method"
+                className="text-balance font-serif text-3xl font-normal leading-tight text-navy md:text-4xl"
+              >
+                {t.method.title}
+              </h2>
+              <div className="mt-8 flex max-w-2xl flex-col gap-4">
+                {t.method.lead.map((paragraph) => (
+                  <p key={paragraph} className="text-pretty text-lg leading-relaxed text-muted">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+              <ul className="mt-12 grid gap-8 md:grid-cols-3">
+                {t.method.pillars.map((pillar) => (
+                  <li key={pillar.title} className="flex flex-col gap-3 border-t-2 border-navy pt-6">
+                    <h3 className="text-balance font-serif text-xl leading-snug text-navy md:text-2xl">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-pretty text-base leading-relaxed text-muted">{pillar.body}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-12 text-pretty border-l-2 border-orange pl-4 text-lg font-semibold leading-relaxed text-navy md:text-xl">
+                {t.method.closing}
+              </p>
+            </div>
+          </section>
+        ) : null}
 
         {/* ---------- Who should attend ---------- */}
         <section aria-labelledby="seminar-audience" className="border-b border-line px-6 py-20 md:px-10 md:py-24">
@@ -757,6 +819,32 @@ export function MasterclassPage({ config }: { config: MasterclassConfig }) {
             </p>
           </div>
         </section>
+
+        {t.whyNow ? (
+          <section aria-labelledby="seminar-why-now" className="border-b border-line px-6 py-20 md:px-10 md:py-24">
+            <div className="mx-auto max-w-[900px]">
+              <h2
+                id="seminar-why-now"
+                className="text-balance font-serif text-3xl font-normal leading-tight text-navy md:text-4xl"
+              >
+                {t.whyNow.title}
+              </h2>
+              <p className="mt-8 max-w-2xl text-balance font-serif text-xl leading-snug text-navy md:text-2xl">
+                {t.whyNow.question}
+              </p>
+              <div className="mt-6 flex max-w-2xl flex-col gap-4">
+                {t.whyNow.paragraphs.map((paragraph) => (
+                  <p key={paragraph} className="text-pretty text-lg leading-relaxed text-muted">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+              <p className="mt-10 max-w-2xl text-pretty border-l-2 border-orange pl-4 text-lg font-semibold leading-relaxed text-navy md:text-xl">
+                {t.whyNow.closing}
+              </p>
+            </div>
+          </section>
+        ) : null}
 
         {/* ---------- Practical details ---------- */}
         <section aria-labelledby="seminar-practical" className="border-b border-line px-6 py-20 md:px-10 md:py-24">
