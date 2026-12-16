@@ -120,12 +120,12 @@ export function HomePage() {
         <span className="text-pretty">
           {language === "fr" ? (
             <>
-              Prochaine session d&apos;une journée de travail avec Pierre (stratégie) :{" "}
+              Prochaine session d&apos;une journée de travail avec Pierre (diagnostic) :{" "}
               <strong className="font-bold text-orange">le 21 janvier</strong>. Inscrivez-vous
             </>
           ) : (
             <>
-              Next working day with Pierre (strategy): <strong className="font-bold text-orange">January 21</strong>. Register
+              Next working day with Pierre (diagnostic): <strong className="font-bold text-orange">January 21</strong>. Register
               now
             </>
           )}
