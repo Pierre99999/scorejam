@@ -106,6 +106,29 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       ],
       closing: "Ce n'est pas une énième technique de vente. C'est une nouvelle façon de penser.",
     },
+    method: {
+      title: "Vous ne repartez pas avec des notes. Vous repartez avec une méthode de travail.",
+      lead: [
+        "La plupart des formations commerciales vous apprennent des techniques. Le lendemain, vous retournez dans votre entreprise et reprenez vos anciennes habitudes.",
+        "La masterclass Décision est construite différemment.",
+      ],
+      pillars: [
+        {
+          title: "Une méthode pour savoir quoi faire.",
+          body: "Une discipline de vente structurée autour de la construction de la décision d'achat, et non de la progression dans un pipeline.",
+        },
+        {
+          title: "Un livre pour approfondir.",
+          body: "Sales Unlocked, remis le jour de la masterclass, formalise l'intégralité de la méthode pour vous permettre d'y revenir à tout moment.",
+        },
+        {
+          title: "Un logiciel pour l'appliquer.",
+          body: "Switch, un logiciel conçu spécifiquement pour mettre cette méthode en œuvre dans vos véritables conversations commerciales.",
+        },
+      ],
+      closing:
+        "L'objectif n'est pas de devenir un meilleur commercial pendant huit heures. C'est de changer durablement votre façon de travailler.",
+    },
     audience: {
       title: "Pour qui ?",
       groups: [
@@ -263,6 +286,29 @@ const CONTENT: Record<Lang, MasterclassContent> = {
         "Know what to ask next — and why.",
       ],
       closing: "This isn't another sales technique. It's a new way of thinking.",
+    },
+    method: {
+      title: "You don't leave with notes. You leave with a way of working.",
+      lead: [
+        "Most sales training teaches you techniques. The next day, you go back to your company and slip into your old habits.",
+        "The Decision masterclass is built differently.",
+      ],
+      pillars: [
+        {
+          title: "A method to know what to do.",
+          body: "A sales discipline built around how the buying decision takes shape, not around moving deals through a pipeline.",
+        },
+        {
+          title: "A book to go deeper.",
+          body: "Sales Unlocked, handed to you on the day, sets out the whole method so you can come back to it at any time.",
+        },
+        {
+          title: "Software to apply it.",
+          body: "Switch, software designed specifically to put this method to work in your real sales conversations.",
+        },
+      ],
+      closing:
+        "The goal isn't to become a better salesperson for eight hours. It's to change the way you work for good.",
     },
     audience: {
       title: "Who should attend?",

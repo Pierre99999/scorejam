@@ -32,6 +32,12 @@ export type MasterclassContent = {
   practiceTitle: string
   questions: { title: string; body: string }[]
   outcomes: { title: string; intro?: string; items: string[]; closing: string }
+  method?: {
+    title: string
+    lead: string[]
+    pillars: { title: string; body: string }[]
+    closing: string
+  }
   audience: { title: string; groups: string[]; warning: string }
   blockers: { title: string; lead?: string; headers: [string, string]; rows: [string, string][] }
   program: {
@@ -599,6 +605,39 @@ export function MasterclassPage({ config }: { config: MasterclassConfig }) {
             </div>
           </div>
         </section>
+
+        {t.method ? (
+          <section aria-labelledby="seminar-method" className="border-b border-line px-6 py-20 md:px-10 md:py-24">
+            <div className="mx-auto max-w-[900px]">
+              <h2
+                id="seminar-method"
+                className="text-balance font-serif text-3xl font-normal leading-tight text-navy md:text-4xl"
+              >
+                {t.method.title}
+              </h2>
+              <div className="mt-8 flex max-w-2xl flex-col gap-4">
+                {t.method.lead.map((paragraph) => (
+                  <p key={paragraph} className="text-pretty text-lg leading-relaxed text-muted">
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+              <ul className="mt-12 grid gap-8 md:grid-cols-3">
+                {t.method.pillars.map((pillar) => (
+                  <li key={pillar.title} className="flex flex-col gap-3 border-t-2 border-navy pt-6">
+                    <h3 className="text-balance font-serif text-xl leading-snug text-navy md:text-2xl">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-pretty text-base leading-relaxed text-muted">{pillar.body}</p>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-12 text-pretty border-l-2 border-orange pl-4 text-lg font-semibold leading-relaxed text-navy md:text-xl">
+                {t.method.closing}
+              </p>
+            </div>
+          </section>
+        ) : null}
 
         {/* ---------- Who should attend ---------- */}
         <section aria-labelledby="seminar-audience" className="border-b border-line px-6 py-20 md:px-10 md:py-24">
