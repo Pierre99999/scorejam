@@ -57,7 +57,7 @@ const EDITABLE: Record<Lang, MasterclassEditable> = {
 const CONTENT: Record<Lang, MasterclassContent> = {
   fr: {
     eyebrow: "Masterclass Décision · Transformer les conversations commerciales en décisions d'achat",
-    title: ["La plupart des commerciaux essaient de vendre.", "C'est bien ça le problème."],
+    title: ["Vos prospects sont intéressés.", "Alors pourquoi n'achètent-ils pas\u00a0?"],
     lead: [
       "Votre travail n'est pas de convaincre quelqu'un d'acheter. C'est de comprendre ce qui le fait décider.",
       "Une journée pour repenser tout ce que vous pensiez savoir sur la vente.",
@@ -215,7 +215,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
   },
   en: {
     eyebrow: "Masterclass Decision · Turn sales conversations into buying decisions",
-    title: ["Most salespeople are trying to sell.", "That's the problem."],
+    title: ["Your prospects are interested.", "So why aren't they buying?"],
     lead: [
       "Your job isn't to convince someone to buy. It's to understand what makes them decide.",
       "One day to rethink everything you thought you knew about selling.",
