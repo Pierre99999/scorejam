@@ -153,7 +153,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       warning: "Si vous cherchez des astuces de closing, ce n'est pas pour vous.",
     },
     blockers: {
-      title: "Vos ventes bloquent. Apprenez à comprendre pourquoi.",
+      title: "Venez avec vos deals bloqués. Repartez en sachant quoi faire.",
       lead: "Pendant cette journée, vous apprendrez à lire autrement vos opportunités pour savoir quoi approfondir, comment avancer et quand renoncer.",
       headers: ["Ce que vous apprendrez", "Le problème que vous résolvez"] as [string, string],
       rows: [
@@ -345,7 +345,7 @@ const CONTENT: Record<Lang, MasterclassContent> = {
       warning: "If you're looking for closing tricks, this isn't for you.",
     },
     blockers: {
-      title: "Your deals are stuck. Learn to understand why.",
+      title: "Bring your stuck deals. Leave knowing what to do.",
       lead: "During this day, you'll learn to read your opportunities differently, so you know what to dig into, how to move forward, and when to walk away.",
       headers: ["What you'll learn", "The problem it solves"] as [string, string],
       rows: [
